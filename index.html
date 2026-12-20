@@ -407,13 +407,80 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
     .item-title-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex: 1 1 170px;
+      min-width: 0;
+    }
+
+    .item-title-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .item-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .icon-action-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--primary-dark);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s, background 0.18s;
+      flex-shrink: 0;
+    }
+
+    .icon-action-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-action-btn.add-cat-icon {
+      background: var(--primary-light);
+      border-color: #b7ddd0;
+      color: var(--primary-dark);
+      font-size: 1.15rem;
+    }
+
+    .icon-action-btn.del-icon {
+      background: var(--danger-light);
+      border-color: #f5c2c2;
+      color: var(--danger);
+      font-size: 0.92rem;
+    }
+
+    .shared-cats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: var(--primary-dark);
+      background: #edf7f3;
+      border: 1px solid #cae6db;
+      padding: 1px 7px;
+      border-radius: 99px;
+      width: fit-content;
+      max-width: 100%;
     }
 
     .order-num {
@@ -435,15 +502,16 @@
       font-weight: 700;
       margin: 0;
       color: var(--text);
+      word-break: break-word;
     }
 
     .count-badge {
       background: var(--accent-light);
       color: #8a6608;
       border: 1px solid #edd99b;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 99px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -626,22 +694,27 @@
       z-index: 100;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .tasbih-topbar {
       background: var(--primary-dark);
       color: #fff;
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-shrink: 0;
+      z-index: 20;
     }
 
     .tasbih-step-info {
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
+      line-height: 1.25;
     }
 
     .pause-btn {
@@ -651,23 +724,61 @@
       border-radius: 10px;
       padding: 7px 13px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
     }
 
-    /* Tasbih Sub-bar for Beep & Vibrate Toggles */
-    .tasbih-toggles-bar {
+    /* Compact Controls Bar inside Tasbih Overlay */
+    .tasbih-controls-bar {
       background: #e9f2ee;
       border-bottom: 1px solid var(--border);
-      padding: 8px 16px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .tasbih-controls-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: #d6e6df;
+      padding: 3px;
+      border-radius: 99px;
+      gap: 2px;
+    }
+
+    .mode-switch-btn {
+      border: none;
+      background: transparent;
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .mode-switch-btn.active {
+      background: var(--primary-dark);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(13, 77, 59, 0.25);
     }
 
     .tasbih-pref-pill {
@@ -675,15 +786,16 @@
       background: #ffffff;
       color: var(--muted);
       border-radius: 99px;
-      padding: 5px 13px;
+      padding: 4px 10px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       transition: all 0.2s;
+      white-space: nowrap;
     }
 
     .tasbih-pref-pill.on {
@@ -692,10 +804,54 @@
       border-color: var(--primary);
     }
 
+    .tasbih-pref-pill.hand-pill {
+      background: #fff8e6;
+      border-color: #e4c673;
+      color: #7c5905;
+    }
+
+    .tasbih-pref-pill.anytouch-on {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18);
+    }
+
+    /* Slide animations for Prev/Next Dua */
+    @keyframes slideInFromRight {
+      from { opacity: 0.35; transform: translateX(34px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInFromLeft {
+      from { opacity: 0.35; transform: translateX(-34px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide-from-right {
+      animation: slideInFromRight 0.22s ease-out;
+    }
+
+    .slide-from-left {
+      animation: slideInFromLeft 0.22s ease-out;
+    }
+
+    /* === PRESS MODE STAGE === */
+    .press-mode-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      width: 100%;
+    }
+
     .tasbih-body {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 16px 175px;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding: 12px 14px 168px;
       max-width: 720px;
       width: 100%;
       margin: 0 auto;
@@ -705,17 +861,23 @@
       background: var(--card);
       border: 1.5px solid var(--border);
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .active-dua-card.just-completed {
+      border-color: #22c55e;
+      background: #f0fdf4;
     }
 
     .progress-track {
       width: 100%;
-      height: 10px;
+      height: 8px;
       background: #e2eae6;
       border-radius: 99px;
       overflow: hidden;
-      margin: 12px 0;
+      margin: 10px 0;
     }
 
     .progress-fill {
@@ -729,11 +891,31 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 12px;
-      gap: 10px;
+      margin-top: 10px;
+      gap: 8px;
     }
 
-    /* Bottom-Center Tasbih Counter Dock */
+    .swipe-hint-bar {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .anytouch-hint-banner {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #0f766e;
+      background: #e6f7f5;
+      border: 1px solid #b4e4de;
+      border-radius: 99px;
+      padding: 3px 12px;
+      margin: 0 auto 8px;
+      width: fit-content;
+    }
+
+    /* Bottom-Center Tasbih Counter Dock (Press Mode) */
     .tasbih-dock {
       position: fixed;
       bottom: 0;
@@ -745,7 +927,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      z-index: 110;
+      z-index: 25;
       pointer-events: none;
     }
 
@@ -773,15 +955,359 @@
     }
 
     .tasbih-count-display {
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 700;
       line-height: 1.1;
     }
 
     .tasbih-sub-label {
       font-size: 0.78rem;
-      opacity: 0.9;
+      opacity: 0.92;
       margin-top: 2px;
+    }
+
+    /* === TASBIH MALA (REALISTIC 99-BEAD ORGANIC WOODEN TASBIH) === */
+    .tasbih-mode-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 48% 42%, #f4fbf8 0%, #e4f1eb 58%, #d4e6de 100%);
+    }
+
+    #malaSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    @keyframes chevronPulse {
+      0%, 100% { opacity: 0.25; transform: translateY(3px); }
+      50% { opacity: 0.96; transform: translateY(-3px); }
+    }
+
+    .rail-arrow {
+      animation: chevronPulse 1.35s ease-in-out infinite;
+    }
+    .rail-arrow-2 { animation-delay: 0.22s; }
+    .rail-arrow-3 { animation-delay: 0.44s; }
+
+    @keyframes gatePulse {
+      0% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.28); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.9; }
+    }
+
+    .gate-flash {
+      animation: gatePulse 0.30s ease-out;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes activeBeadHaloPulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.24); opacity: 0.22; }
+    }
+
+    .active-bead-halo {
+      animation: activeBeadHaloPulse 1.55s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* Invisible Facebook-lane vertical touch scroll rail */
+    .mala-touch-rail {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 12;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .mala-touch-rail:active {
+      cursor: grabbing;
+    }
+
+    /* Curved corner hint text style */
+    .corner-curve-label {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      fill: #1b382e;
+      letter-spacing: 0.1px;
+    }
+
+    /* Airy transparent inner dua content sitting directly inside the wooden tasbih */
+    .mala-inner-card {
+      position: absolute;
+      z-index: 8;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .mala-inner-card.just-completed .mala-dua-title {
+      color: #15803d;
+    }
+
+    .mala-card-header {
+      padding: 6px 8px 4px;
+      flex-shrink: 0;
+      background: transparent;
+    }
+
+    .mala-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mala-dua-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #162e25;
+      line-height: 1.28;
+      word-break: break-word;
+    }
+
+    .mala-top-cream-badge {
+      background: linear-gradient(180deg, #fffdf5 0%, #f7ebd0 100%);
+      color: #5b3b09;
+      border: 1.3px solid #dfc382;
+      box-shadow: 0 2px 6px rgba(91, 59, 9, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mala-top-cream-badge.done {
+      background: linear-gradient(180deg, #f0fdf4 0%, #bbf7d0 100%);
+      color: #14532d;
+      border-color: #86efac;
+    }
+
+    .mala-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding: 6px 8px 10px;
+      scrollbar-width: none;
+    }
+
+    .mala-scroll-area::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mala-scroll-area .arabic-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.72rem;
+      line-height: 1.98;
+      text-align: center;
+      direction: rtl;
+      color: #0e241b;
+      background: transparent;
+      border: none;
+      padding: 8px 4px 10px;
+      margin: 6px 0 8px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .mala-scroll-area .pronunciation-text {
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #1c3128;
+      margin: 6px 0 10px;
+      padding: 0 2px;
+    }
+
+    .mala-scroll-area .meaning-box {
+      font-size: 0.89rem;
+      line-height: 1.52;
+      color: #2f433b;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.14) 100%);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-top: 8px;
+      border-left: 3.5px solid #96a868;
+    }
+
+    .mala-card-footer {
+      padding: 6px 6px 4px;
+      background: transparent;
+      border-top: none;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mala-count-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .mala-count-badge {
+      background: linear-gradient(180deg, #175442 0%, #0d3a2d 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.12rem;
+      padding: 3px 18px;
+      border-radius: 99px;
+      box-shadow: 0 4px 10px rgba(13, 58, 45, 0.28);
+      line-height: 1.25;
+      transition: transform 0.12s ease;
+    }
+
+    .mala-count-badge.bump {
+      transform: scale(1.1);
+    }
+
+    .mala-count-badge.done {
+      background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+    }
+
+    .mala-rg-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1e352c;
+    }
+
+    .rg-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+    }
+
+    .rg-dot.red {
+      background: radial-gradient(circle at 32% 30%, #fecaca, #ef4444 48%, #7f1d1d);
+    }
+
+    .rg-dot.green {
+      background: radial-gradient(circle at 32% 30%, #bbf7d0, #22c55e 48%, #14532d);
+    }
+
+    .mala-nav-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 6px;
+      padding: 0 2px;
+    }
+
+    .mala-text-nav-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.38);
+      color: #18362b;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .mala-text-nav-btn:active {
+      background: rgba(20, 108, 83, 0.18);
+    }
+
+    .mala-text-nav-btn:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .dots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      flex: 1;
+      max-height: 18px;
+      overflow: hidden;
+    }
+
+    .step-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(20, 108, 83, 0.24);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .step-dot.completed {
+      background: #22c55e;
+    }
+
+    .step-dot.active {
+      width: 14px;
+      background: #14533f;
+    }
+
+    .mala-hint-text {
+      font-size: 0.71rem;
+      color: #365046;
+      line-height: 1.2;
+      text-align: center;
+      opacity: 0.9;
+    }
+
+    /* Touch Ripple for Any Touch Mode */
+    @keyframes touchRippleAnim {
+      0% { transform: translate(-50%, -50%) scale(0.25); opacity: 0.55; }
+      100% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+    }
+
+    .touch-ripple {
+      position: fixed;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20, 108, 83, 0.45), rgba(20, 108, 83, 0));
+      border: 2px solid rgba(20, 108, 83, 0.5);
+      pointer-events: none;
+      z-index: 190;
+      animation: touchRippleAnim 0.42s ease-out forwards;
     }
 
     /* Toast Notification */
@@ -794,14 +1320,15 @@
       color: #fff;
       padding: 9px 16px;
       border-radius: 99px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
-      z-index: 200;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      z-index: 220;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s;
-      white-space: nowrap;
+      max-width: 90vw;
+      text-align: center;
     }
 
     .toast.show {
@@ -889,11 +1416,75 @@
       text-align: right;
     }
 
+    /* Multi-category checkbox list */
+    .cat-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      max-height: 50vh;
+      overflow-y: auto;
+    }
+
+    .cat-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: #fafcfb;
+      transition: all 0.16s;
+    }
+
+    .cat-check-item.checked {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .cat-check-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cat-check-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cat-check-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .cat-check-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
       margin-top: 6px;
+    }
+
+    @media (max-width: 370px) {
+      .mala-scroll-area .arabic-text {
+        font-size: 1.38rem;
+        line-height: 1.85;
+      }
+      .tasbih-pref-pill {
+        padding: 4px 8px;
+        font-size: 0.73rem;
+      }
     }
   </style>
 </head>
@@ -1002,38 +1593,187 @@
 
   </main>
 
-  <!-- ==================== TASBIH COUNTER FOCUS MODE ==================== -->
+  <!-- ==================== TASBIH / PRESS FOCUS MODE ==================== -->
   <div id="tasbihOverlay" class="tasbih-overlay hidden">
-    <div class="tasbih-topbar">
+    <!-- Top Bar -->
+    <div class="tasbih-topbar no-any-touch">
       <div>
-        <div id="tasbihCatName" style="font-size:0.78rem; opacity:0.85;"></div>
+        <div id="tasbihCatName" style="font-size:0.76rem; opacity:0.85;"></div>
         <div class="tasbih-step-info" id="tasbihStepInfo">দোয়া ১ / ১</div>
       </div>
       <button class="pause-btn" onclick="pauseAndExitTasbih()">⏸ পজ ও সংরক্ষণ</button>
     </div>
 
-    <!-- Quick Beep & Vibrate Toggle Bar inside Tasbih Mode -->
-    <div class="tasbih-toggles-bar">
-      <button class="tasbih-pref-pill on" id="tasbihBeepToggle" onclick="toggleBeepSetting()">🔊 বিপ: অন</button>
-      <button class="tasbih-pref-pill on" id="tasbihVibrateToggle" onclick="toggleVibrateSetting()">📳 ভাইব্রেট: অন</button>
-    </div>
-
-    <div class="tasbih-body">
-      <div id="activeDuaContainer" class="active-dua-card"></div>
-
-      <div class="tasbih-nav-row">
-        <button class="btn btn-outline btn-sm" id="prevDuaBtn" onclick="navigateTasbihDua(-1)">← আগের দোয়া</button>
-        <span id="tasbihSyncStatus" style="font-size:0.78rem; color:var(--muted);">অটো-সেভ চালু আছে</span>
-        <button class="btn btn-outline btn-sm" id="nextDuaBtn" onclick="navigateTasbihDua(1)">পরের দোয়া →</button>
+    <!-- Mode, Hand, Any Touch, Beep & Vibrate Bar -->
+    <div class="tasbih-controls-bar no-any-touch">
+      <div class="tasbih-controls-row">
+        <div class="mode-switcher" role="tablist" aria-label="কাউন্টার মুড">
+          <button class="mode-switch-btn active" id="modePressBtn" onclick="setCounterMode('press')">🔘 প্রেস মুড</button>
+          <button class="mode-switch-btn" id="modeTasbihBtn" onclick="setCounterMode('tasbih')">📿 তাসবিহ মুড</button>
+        </div>
+        <button class="tasbih-pref-pill hand-pill hidden" id="handModeToggleBtn" onclick="toggleHandMode()">🤚 ডান হাত</button>
+      </div>
+      <div class="tasbih-controls-row">
+        <button class="tasbih-pref-pill" id="tasbihAnyTouchToggle" onclick="toggleAnyTouchSetting()">👆 এনি টাচ: অফ</button>
+        <button class="tasbih-pref-pill on" id="tasbihBeepToggle" onclick="toggleBeepSetting()">🔊 বিপ: অন</button>
+        <button class="tasbih-pref-pill on" id="tasbihVibrateToggle" onclick="toggleVibrateSetting()">📳 ভাইব্রেট: অন</button>
       </div>
     </div>
 
-    <!-- Bottom-Center Tasbih Counter -->
-    <div class="tasbih-dock">
-      <button class="tasbih-btn" id="tasbihTapBtn" onclick="handleTasbihTap()">
-        <span class="tasbih-count-display" id="tasbihCounterText">০ / ০</span>
-        <span class="tasbih-sub-label">তসবি গুনুন</span>
-      </button>
+    <!-- === MODE 1: PRESS MODE === -->
+    <div id="pressModeStage" class="press-mode-stage">
+      <div class="tasbih-body" id="pressSwipeZone">
+        <div id="pressAnyTouchHint" class="anytouch-hint-banner hidden">👆 এনি টাচ চালু — স্ক্রিনের যেকোনো স্থানে ট্যাপ করুন</div>
+        <div id="activeDuaContainer" class="active-dua-card"></div>
+
+        <div class="tasbih-nav-row no-any-touch">
+          <button class="btn btn-outline btn-sm" id="prevDuaBtn" onclick="navigateTasbihDua(-1, 'right')">← আগের</button>
+          <span id="tasbihSyncStatus" style="font-size:0.78rem; color:var(--muted);">অটো-সেভ চালু আছে</span>
+          <button class="btn btn-outline btn-sm" id="nextDuaBtn" onclick="navigateTasbihDua(1, 'left')">পরের →</button>
+        </div>
+        <div class="swipe-hint-bar">← ডানে-বামে সোয়াইপ করে আগের বা পরের আমলে যান →</div>
+      </div>
+
+      <!-- Bottom-Center Tasbih Button -->
+      <div class="tasbih-dock no-any-touch">
+        <button class="tasbih-btn" id="tasbihTapBtn" onclick="onPressModeButtonClick(event)">
+          <span class="tasbih-count-display" id="tasbihCounterText">০ / ০</span>
+          <span class="tasbih-sub-label">তসবি গুনুন</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- === MODE 2: TASBIH BEAD MALA MODE === -->
+    <div id="tasbihModeStage" class="tasbih-mode-stage hidden">
+      <!-- Realistic Organic 99-Bead Wooden Tasbih SVG -->
+      <svg id="malaSvg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Realistic Khayeri / Rosewood Brown Wood Bead -->
+          <radialGradient id="beadWood" cx="33%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#c9956b" />
+            <stop offset="22%" stop-color="#9e643b" />
+            <stop offset="56%" stop-color="#764222" />
+            <stop offset="84%" stop-color="#4e2913" />
+            <stop offset="100%" stop-color="#2e1608" />
+          </radialGradient>
+
+          <!-- Realistic Glossy Red Active Bead -->
+          <radialGradient id="beadRed" cx="33%" cy="26%" r="72%">
+            <stop offset="0%" stop-color="#fee2e2" />
+            <stop offset="16%" stop-color="#f87171" />
+            <stop offset="46%" stop-color="#dc2626" />
+            <stop offset="82%" stop-color="#991b1b" />
+            <stop offset="100%" stop-color="#4a0909" />
+          </radialGradient>
+
+          <!-- Realistic Glossy Green Completed Bead -->
+          <radialGradient id="beadGreen" cx="33%" cy="26%" r="72%">
+            <stop offset="0%" stop-color="#dcfce7" />
+            <stop offset="16%" stop-color="#4ade80" />
+            <stop offset="46%" stop-color="#16a34a" />
+            <stop offset="82%" stop-color="#166534" />
+            <stop offset="100%" stop-color="#052e16" />
+          </radialGradient>
+
+          <!-- Turned Wood + Brass Divider Post (খুঁটি) & Imam Minaret -->
+          <linearGradient id="khutiWoodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#4b2a14" />
+            <stop offset="32%" stop-color="#c58f55" />
+            <stop offset="52%" stop-color="#f0cb83" />
+            <stop offset="72%" stop-color="#a56a35" />
+            <stop offset="100%" stop-color="#3f210e" />
+          </linearGradient>
+
+          <radialGradient id="imamBeadGrad" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#fde68a" />
+            <stop offset="28%" stop-color="#c98b44" />
+            <stop offset="68%" stop-color="#7c421d" />
+            <stop offset="100%" stop-color="#3b1d09" />
+          </radialGradient>
+
+          <linearGradient id="tasselCapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6b4408" />
+            <stop offset="45%" stop-color="#facc15" />
+            <stop offset="100%" stop-color="#78350f" />
+          </linearGradient>
+
+          <linearGradient id="gapShadeGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#dc2626" stop-opacity="0.06" />
+            <stop offset="52%" stop-color="#facc15" stop-opacity="0.10" />
+            <stop offset="100%" stop-color="#16a34a" stop-opacity="0.12" />
+          </linearGradient>
+
+          <!-- Path for curved corner hint text -->
+          <path id="cornerLabelPath" fill="none" />
+        </defs>
+
+        <!-- Soft subtle shadow behind entire twisted twine cord -->
+        <path id="malaCordShadow" fill="none" stroke="rgba(16, 40, 30, 0.16)" stroke-width="5.2" transform="translate(2, 3)" />
+        <!-- Realistic twisted hemp/jute twine cord -->
+        <path id="malaCordPath" fill="none" stroke="#856544" stroke-width="3.4" stroke-linecap="round" />
+        <path id="malaCordTwist" fill="none" stroke="#cdb18d" stroke-width="1.5" stroke-dasharray="3.5 3.5" opacity="0.88" stroke-linecap="round" />
+
+        <!-- Subtle soft highlight inside open passage gap -->
+        <rect id="gapPassageBg" rx="18" ry="18" fill="url(#gapShadeGrad)" />
+
+        <!-- Upward animated chevron arrows & dashed green gate inside the gap -->
+        <g id="activeRailArrows"></g>
+        <g id="countingGate"></g>
+
+        <!-- Ultra-fast 60fps contact shadow layer (under beads & tassel) -->
+        <g id="beadShadowsGroup"></g>
+        <g id="tasselShadowGroup"></g>
+
+        <!-- Separate guaranteed z-order SVG pools: beads -> grain highlights -> 33-bead dividers -> tassel -->
+        <g id="beadsGroup"></g>
+        <g id="beadGrainsGroup"></g>
+        <g id="khutiGroup"></g>
+        <g id="tasselGroup"></g>
+
+        <!-- Subtle pulsing halo on the next waiting red bead / active sliding bead -->
+        <circle id="activeBeadHalo" r="15" fill="none" stroke="#ef4444" stroke-width="2.2" opacity="0" pointer-events="none" />
+
+        <!-- Transit active bead sliding smoothly across the empty gap -->
+        <circle id="transitShadowEl" r="11" fill="rgba(14, 34, 24, 0.28)" opacity="0" pointer-events="none" />
+        <circle id="transitBeadEl" r="11.5" fill="url(#beadRed)" stroke="#4a0909" stroke-width="1.0" opacity="0" pointer-events="none" />
+        <path id="transitGrainEl" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-linecap="round" opacity="0" pointer-events="none" />
+
+        <!-- Curved corner gesture label like the reference image -->
+        <text class="corner-curve-label">
+          <textPath id="cornerLabelTextPath" href="#cornerLabelPath" startOffset="50%" text-anchor="middle">ট্যাপ বা স্ক্রল</textPath>
+        </text>
+      </svg>
+
+      <!-- Active Hand Scroll Rail (Facebook thumb lane) -->
+      <div id="malaTouchRail" class="mala-touch-rail no-any-touch" aria-label="তসবিহ দানা নিচ থেকে উপরে স্ক্রল করে পাস করুন"></div>
+
+      <!-- Airy Inner Scrollable Dua Content Inside the Wooden Tasbih Loop -->
+      <div id="malaInnerCard" class="mala-inner-card">
+        <div class="mala-card-header">
+          <div class="mala-title-row">
+            <h3 class="mala-dua-title" id="malaDuaTitle"></h3>
+            <span class="mala-top-cream-badge" id="malaTopBadge">০ / ০ বার</span>
+          </div>
+        </div>
+
+        <div class="mala-scroll-area" id="malaScrollArea"></div>
+
+        <div class="mala-card-footer">
+          <div class="mala-count-row">
+            <span class="mala-count-badge" id="malaCounterBadge">০ / ০</span>
+            <span class="mala-rg-legend">
+              <span class="rg-chip"><span class="rg-dot red"></span><span id="malaRedCountText">বাকি ০</span></span>
+              <span class="rg-chip"><span class="rg-dot green"></span><span id="malaGreenCountText">হয়েছে ০</span></span>
+            </span>
+          </div>
+          <div class="mala-nav-strip no-any-touch">
+            <button class="mala-text-nav-btn" id="malaPrevBtn" onclick="navigateTasbihDua(-1, 'right')" title="আগের আমল">← আগের</button>
+            <div class="dots-row" id="malaDotsRow"></div>
+            <button class="mala-text-nav-btn" id="malaNextBtn" onclick="navigateTasbihDua(1, 'left')" title="পরের আমল">পরের →</button>
+          </div>
+          <div class="mala-hint-text" id="malaHintText">← ডানে-বামে সোয়াইপ করুন: আগের/পরের আমল →</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1074,6 +1814,19 @@
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="closeAddDuaModal()">বাতিল</button>
         <button class="btn btn-primary" id="saveNewDuaBtn" onclick="submitNewDua()">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2.5: Assign Dua to Multiple Categories (+) -->
+  <div id="duaCategoriesModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>কোন কোন ক্যাটাগরিতে রাখবেন?</h3>
+      <p class="modal-subtitle" id="duaCategoriesModalSubtitle"></p>
+      <div id="duaCategoriesChecklist" class="cat-checklist"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeDuaCategoriesModal()">বাতিল</button>
+        <button class="btn btn-primary" id="saveDuaCatsBtn" onclick="submitDuaCategories()">সেভ করুন</button>
       </div>
     </div>
   </div>
@@ -1148,23 +1901,75 @@
       dailyAmal: [],
       munajatCategories: [],
       munajat: [],
-      collapsedMunajatCats: {}, // catId -> boolean
-      todayProgress: {}, // key: `${Category_ID}__${Amal_ID}` -> count (number)
+      collapsedMunajatCats: {},
+      todayProgress: {}, // key: `${Category_ID}__${Amal_ID}` -> count
       prefs: {
         beep: true,
-        vibrate: true
+        vibrate: true,
+        counterMode: 'press', // 'press' | 'tasbih'
+        handMode: 'right',    // 'right' | 'left'
+        anyTouch: false
       },
       activeSection: 'amal',
       selectedCategoryId: null,
       amalReorderMode: false,
       munajatFilter: 'ALL',
       munajatReorderMode: false,
-      activeTasbihIndex: 0
+      activeTasbihIndex: 0,
+      editingDuaAmalId: null
     };
 
     let saveDebounceTimer = null;
-    let pendingSyncRecords = {}; // key -> record object
+    let pendingSyncRecords = {};
     let audioCtx = null;
+    let lastSwipeDir = null; // 'left' | 'right' | null
+
+    /* ==================== তসবিহ মালা জিওমেট্রি ও এনিমেশন স্টেট ==================== */
+    let malaGeom = {
+      stageW: 0,
+      stageH: 0,
+      isLeft: false,
+      activeX: 330,
+      frameW: 390,
+      ox: 0,
+      yTop: 18,
+      yBot: 606,
+      railTop: 72,
+      railBot: 548,
+      gapTopY: 215,
+      gapBotY: 315,
+      gapLen: 100,
+      centerX: 195,
+      centerY: 315,
+      poly: [],
+      cum: [0],
+      totalLen: 1550,
+      cardBounds: { left: 52, top: 56, right: 310, bottom: 576 }
+    };
+
+    let malaBeadPools = {
+      shadows: [],
+      beads: [],
+      grains: [],
+      khutis: []
+    };
+    let malaAnimFrame = null;
+    let malaRenderScheduled = false;
+    let gateFlashTimer = null;
+    let justCompletedTimer = null;
+    let suppressPressClickUntil = 0;
+    let isAdvancingDua = false;
+
+    // ফাঁকা গ্যাপ দিয়ে পার হওয়া সক্রিয় দানার এনিমেশন স্টেট
+    let malaTransit = {
+      active: false,
+      p: 0,            // 0 = নিচে গ্যাপের মুখে (লাল), 1 = উপরে গ্যাপের ওপারে (সবুজ)
+      baseDone: 0,
+      target: 1,
+      committed: false,
+      startSnap: null,
+      endSnap: null
+    };
 
     /* ==================== বিপ সাউন্ড ও ভাইব্রেশন সিস্টেম ==================== */
 
@@ -1183,16 +1988,18 @@
       }
     }
 
-    function playTone(freq, startTime, duration, volume = 0.25) {
+    let vibrateSeq = 0;
+
+    function playTone(freq, startTime, duration, volume = 0.25, wave = 'sine') {
       if (!audioCtx) return;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
 
-      osc.type = 'sine';
+      osc.type = wave;
       osc.frequency.setValueAtTime(freq, startTime);
 
       gain.gain.setValueAtTime(0.001, startTime);
-      gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
 
       osc.connect(gain);
@@ -1202,35 +2009,113 @@
       osc.stop(startTime + duration + 0.02);
     }
 
-    function playBeepSound(type = 'complete') {
+    // প্রতিটি জিকির বা তসবিহর দানা ঠেলার জন্য নরম কাঠের টিক/ক্লিক সাউন্ড
+    function playClickSweep(startFreq, endFreq, startTime, duration, volume = 0.22, wave = 'triangle') {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = wave;
+      osc.frequency.setValueAtTime(startFreq, startTime);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, startTime + duration);
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.015);
+    }
+
+    function playBeepSound(type = 'complete', source = 'button') {
       if (!state.prefs.beep) return;
       unlockAudioContext();
       if (!audioCtx) return;
 
       const now = audioCtx.currentTime;
-      if (type === 'test') {
-        playTone(880, now, 0.13, 0.22);
+      if (type === 'tap') {
+        if (source === 'bead') {
+          // কাঠের দানা পাস হওয়ার নরম ক্লিক সাউন্ড
+          playClickSweep(620, 340, now, 0.045, 0.24, 'triangle');
+        } else {
+          // প্রেস মুড বা এনি টাচ কাউন্টের নরম টিক সাউন্ড
+          playClickSweep(780, 520, now, 0.048, 0.22, 'sine');
+        }
+      } else if (type === 'test') {
+        playTone(880, now, 0.13, 0.24);
       } else if (type === 'complete') {
-        playTone(880, now, 0.14, 0.28);
-        playTone(1174.66, now + 0.16, 0.22, 0.30);
+        playTone(880, now, 0.14, 0.30);
+        playTone(1174.66, now + 0.16, 0.24, 0.32);
       } else if (type === 'all_complete') {
-        playTone(784.00, now, 0.13, 0.26);
-        playTone(987.77, now + 0.15, 0.13, 0.28);
-        playTone(1318.51, now + 0.30, 0.28, 0.32);
+        playTone(784.00, now, 0.14, 0.28);
+        playTone(987.77, now + 0.16, 0.14, 0.30);
+        playTone(1318.51, now + 0.32, 0.30, 0.34);
       }
     }
 
-    function triggerVibration(type = 'tap') {
-      if (!state.prefs.vibrate || !navigator.vibrate) return;
+    /**
+     * Kodular / AppInventor WebViewer ব্রিজ (যাতে Android APK-তে WebView ভাইব্রেশন ব্লক করলেও
+     * সরাসরি ফোনের হার্ডওয়্যার ভাইব্রেটর কাজ করে)
+     */
+    function sendKodularVibrate(ms) {
       try {
-        if (type === 'tap') {
-          navigator.vibrate(20);
-        } else if (type === 'complete') {
-          navigator.vibrate([130, 80, 180]);
-        } else if (type === 'all_complete') {
-          navigator.vibrate([120, 70, 120, 70, 260]);
+        if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+          vibrateSeq += 1;
+          window.AppInventor.setWebViewString(`VIBRATE|${Math.max(0, Math.round(ms))}|${vibrateSeq}`);
+          return true;
         }
       } catch (e) {}
+      return false;
+    }
+
+    function stopVibrationNow() {
+      try {
+        if (typeof navigator.vibrate === 'function') {
+          navigator.vibrate(0);
+        }
+      } catch (e) {}
+      sendKodularVibrate(0);
+    }
+
+    /**
+     * ভাইব্রেশন কন্ট্রোল:
+     * - state.prefs.vibrate === false হলে কোনোভাবেই ভাইব্রেট হবে না
+     * - 'tap': প্রতি জিকির / প্রতিটি দানা ঠেলায় স্পষ্ট হালকা ভাইব্রেশন (৬০ms)
+     * - 'test': ভাইব্রেট অন করার সময় ছোট টেস্ট ভাইব্রেশন
+     * - 'complete': একটি আমল শেষ হলে স্পষ্ট লং ভাইব্রেশন ([260, 90, 560])
+     * - 'all_complete': সব আমল শেষ হলে দীর্ঘ ভাইব্রেশন ([280, 80, 280, 80, 760])
+     */
+    function triggerVibration(type = 'tap') {
+      if (!state.prefs.vibrate) return false;
+
+      let pattern = 60;
+      let kodularMs = 60;
+      if (type === 'tap') {
+        pattern = 60;
+        kodularMs = 60;
+      } else if (type === 'test') {
+        pattern = [75, 55, 130];
+        kodularMs = 150;
+      } else if (type === 'complete') {
+        pattern = [260, 90, 560];
+        kodularMs = 650;
+      } else if (type === 'all_complete') {
+        pattern = [280, 80, 280, 80, 760];
+        kodularMs = 950;
+      }
+
+      const usedBridge = sendKodularVibrate(kodularMs);
+      let webVibrateOk = false;
+      try {
+        if (typeof navigator.vibrate === 'function') {
+          webVibrateOk = Boolean(navigator.vibrate(pattern));
+        }
+      } catch (e) {}
+
+      return usedBridge || webVibrateOk;
     }
 
     function loadPrefs() {
@@ -1239,6 +2124,9 @@
         if (saved && typeof saved === 'object') {
           state.prefs.beep = saved.beep !== false;
           state.prefs.vibrate = saved.vibrate !== false;
+          state.prefs.counterMode = saved.counterMode === 'tasbih' ? 'tasbih' : 'press';
+          state.prefs.handMode = saved.handMode === 'left' ? 'left' : 'right';
+          state.prefs.anyTouch = Boolean(saved.anyTouch);
         }
       } catch (e) {}
       updatePrefsUI();
@@ -1252,22 +2140,72 @@
     function updatePrefsUI() {
       const beepOn = state.prefs.beep;
       const vibOn = state.prefs.vibrate;
+      const isTasbih = state.prefs.counterMode === 'tasbih';
+      const isLeft = state.prefs.handMode === 'left';
+      const anyTouchOn = state.prefs.anyTouch;
 
       const headerBeep = document.getElementById('headerBeepToggle');
       const tasbihBeep = document.getElementById('tasbihBeepToggle');
-      [headerBeep, tasbihBeep].forEach(btn => {
-        if (!btn) return;
-        btn.classList.toggle('on', beepOn);
-        btn.textContent = beepOn ? '🔊 বিপ: অন' : '🔇 বিপ: অফ';
-      });
+      if (headerBeep) {
+        headerBeep.classList.toggle('on', beepOn);
+        headerBeep.textContent = beepOn ? '🔊 বিপ: অন' : '🔇 বিপ: অফ';
+      }
+      if (tasbihBeep) {
+        tasbihBeep.classList.toggle('on', beepOn);
+        tasbihBeep.textContent = beepOn ? '🔊 বিপ: অন' : '🔇 বিপ: অফ';
+      }
 
       const headerVib = document.getElementById('headerVibrateToggle');
       const tasbihVib = document.getElementById('tasbihVibrateToggle');
-      [headerVib, tasbihVib].forEach(btn => {
-        if (!btn) return;
-        btn.classList.toggle('on', vibOn);
-        btn.textContent = vibOn ? '📳 ভাইব্রেট: অন' : '📴 ভাইব্রেট: অফ';
-      });
+      if (headerVib) {
+        headerVib.classList.toggle('on', vibOn);
+        headerVib.textContent = vibOn ? '📳 ভাইব্রেট: অন' : '📴 ভাইব্রেট: অফ';
+      }
+      if (tasbihVib) {
+        tasbihVib.classList.toggle('on', vibOn);
+        tasbihVib.textContent = vibOn ? '📳 ভাইব্রেট: অন' : '📴 ভাইব্রেট: অফ';
+      }
+
+      const modePressBtn = document.getElementById('modePressBtn');
+      const modeTasbihBtn = document.getElementById('modeTasbihBtn');
+      if (modePressBtn) modePressBtn.classList.toggle('active', !isTasbih);
+      if (modeTasbihBtn) modeTasbihBtn.classList.toggle('active', isTasbih);
+
+      const handBtn = document.getElementById('handModeToggleBtn');
+      if (handBtn) {
+        handBtn.classList.toggle('hidden', !isTasbih);
+        handBtn.textContent = isLeft ? '✋ বাম হাত' : '🤚 ডান হাত';
+      }
+
+      const anyBtn = document.getElementById('tasbihAnyTouchToggle');
+      if (anyBtn) {
+        anyBtn.classList.toggle('anytouch-on', anyTouchOn);
+        anyBtn.textContent = anyTouchOn ? '👆 এনি টাচ: অন' : '👆 এনি টাচ: অফ';
+      }
+
+      const pressHint = document.getElementById('pressAnyTouchHint');
+      if (pressHint) {
+        pressHint.classList.toggle('hidden', !anyTouchOn);
+      }
+
+      const malaHint = document.getElementById('malaHintText');
+      if (malaHint) {
+        malaHint.textContent = anyTouchOn
+          ? '← ডানে-বামে সোয়াইপ করুন: আগের/পরের আমল →'
+          : '← ডানে-বামে সোয়াইপ করুন • ১ স্ক্রলে ১ দানা →';
+      }
+
+      const cornerLbl = document.getElementById('cornerLabelTextPath');
+      if (cornerLbl) {
+        cornerLbl.textContent = anyTouchOn ? 'ট্যাপ বা স্ক্রল' : '১ স্ক্রল = ১ দানা';
+      }
+
+      const pressStage = document.getElementById('pressModeStage');
+      const tasbihStage = document.getElementById('tasbihModeStage');
+      if (pressStage && tasbihStage) {
+        pressStage.classList.toggle('hidden', isTasbih);
+        tasbihStage.classList.toggle('hidden', !isTasbih);
+      }
     }
 
     function toggleBeepSetting() {
@@ -1285,11 +2223,60 @@
       state.prefs.vibrate = !state.prefs.vibrate;
       savePrefs();
       if (state.prefs.vibrate) {
-        triggerVibration('complete');
-        showToast('ভাইব্রেশন চালু করা হয়েছে');
+        const ok = triggerVibration('test');
+        if (ok) {
+          showToast('ভাইব্রেশন চালু করা হয়েছে');
+        } else {
+          showToast('ভাইব্রেশন অন হয়েছে — তবে এই ব্রাউজার/APK বা ফোনের সেটিংসে ভাইব্রেশন বন্ধ থাকতে পারে');
+        }
       } else {
-        showToast('ভাইব্রেশন বন্ধ করা হয়েছে');
+        stopVibrationNow();
+        showToast('ভাইব্রেশন বন্ধ — এখন শুধু সাউন্ড চালু থাকবে');
       }
+    }
+
+    function toggleAnyTouchSetting() {
+      state.prefs.anyTouch = !state.prefs.anyTouch;
+      savePrefs();
+      if (state.prefs.anyTouch) {
+        triggerVibration('tap');
+        showToast('এনি টাচ চালু — স্ক্রিনের যেকোনো জায়গায় ট্যাপ করলেই দানা পাস হবে');
+      } else {
+        showToast('এনি টাচ বন্ধ — তাসবিহ মুডে ১ স্ক্রলে ১ দানা পাস হবে');
+      }
+    }
+
+    function setCounterMode(mode) {
+      state.prefs.counterMode = mode === 'tasbih' ? 'tasbih' : 'press';
+      savePrefs();
+      const overlay = document.getElementById('tasbihOverlay');
+      if (overlay && !overlay.classList.contains('hidden')) {
+        cancelMalaAnimation();
+        malaTransit.active = false;
+        malaTransit.committed = false;
+        malaTransit.p = 0;
+      malaTransit.startSnap = null;
+      malaTransit.endSnap = null;
+        renderActiveTasbihDua(false);
+        if (state.prefs.counterMode === 'tasbih') {
+          requestAnimationFrame(() => layoutMala());
+        }
+      }
+    }
+
+    function toggleHandMode() {
+      state.prefs.handMode = state.prefs.handMode === 'left' ? 'right' : 'left';
+      savePrefs();
+      if (state.prefs.counterMode === 'tasbih') {
+        cancelMalaAnimation();
+        malaTransit.active = false;
+        malaTransit.committed = false;
+        malaTransit.p = 0;
+      malaTransit.startSnap = null;
+      malaTransit.endSnap = null;
+        layoutMala();
+      }
+      showToast(state.prefs.handMode === 'left' ? 'বাম হাতের তসবিহ মুড চালু' : 'ডান হাতের তসবিহ মুড চালু');
     }
 
     /* ==================== ইউটিলিটি ফাংশন ==================== */
@@ -1312,7 +2299,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+      el._timer = setTimeout(() => el.classList.remove('show'), 2700);
     }
 
     function escapeHtml(str) {
@@ -1321,6 +2308,42 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function splitCategoryIds(rawVal) {
+      return String(rawVal || '')
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function getDuaSignature(a) {
+      return [
+        String(a.Title || '').trim().toLowerCase(),
+        String(a.Arabic_Text || '').trim().replace(/\s+/g, ' '),
+        String(a.Pronunciation_BN || '').trim().replace(/\s+/g, ' ')
+      ].join('||');
+    }
+
+    function getMatchingCategoryIdsForDua(dua) {
+      const sig = getDuaSignature(dua);
+      const set = new Set();
+      state.dailyAmal.forEach(item => {
+        if (getDuaSignature(item) === sig) {
+          splitCategoryIds(item.Category_ID).forEach(cid => set.add(cid));
+        }
+      });
+      return Array.from(set);
+    }
+
+    function spawnTouchRipple(clientX, clientY) {
+      if (clientX == null || clientY == null) return;
+      const el = document.createElement('div');
+      el.className = 'touch-ripple';
+      el.style.left = `${clientX}px`;
+      el.style.top = `${clientY}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 460);
     }
 
     /* ==================== লোকাল স্টোরেজ ও সিঙ্ক ==================== */
@@ -1435,13 +2458,21 @@
         renderCategoryDetail();
       }
       renderMunajats();
+      const overlay = document.getElementById('tasbihOverlay');
+      if (overlay && !overlay.classList.contains('hidden')) {
+        renderActiveTasbihDua(false);
+        if (state.prefs.counterMode === 'tasbih') {
+          layoutMala();
+        }
+      }
     }
 
     /* ==================== ১. দৈনিক আমল সেকশন ==================== */
 
     function getCategoryAmals(catId) {
+      const targetId = String(catId).trim();
       return state.dailyAmal
-        .filter(a => String(a.Category_ID) === String(catId))
+        .filter(a => splitCategoryIds(a.Category_ID).includes(targetId))
         .sort((a, b) => Number(a.Sort_Order || 0) - Number(b.Sort_Order || 0));
     }
 
@@ -1530,9 +2561,18 @@
       }
 
       const prevCats = [...state.categories];
-      const prevAmals = [...state.dailyAmal];
+      const prevAmals = JSON.parse(JSON.stringify(state.dailyAmal));
       state.categories = state.categories.filter(c => String(c.Category_ID) !== String(catId));
-      state.dailyAmal = state.dailyAmal.filter(a => String(a.Category_ID) !== String(catId));
+      state.dailyAmal = state.dailyAmal.reduce((acc, a) => {
+        const ids = splitCategoryIds(a.Category_ID);
+        if (!ids.includes(String(catId))) {
+          acc.push(a);
+        } else {
+          const kept = ids.filter(id => id !== String(catId));
+          if (kept.length > 0) acc.push({ ...a, Category_ID: kept.join(',') });
+        }
+        return acc;
+      }, []);
       saveLocalCache();
       renderCategories();
       showToast('ডিলিট হচ্ছে...');
@@ -1625,6 +2665,213 @@
       }
     }
 
+    /* === আমল একাধিক ক্যাটাগরিতে যুক্ত করা (+) === */
+
+    function openDuaCategoriesModal(amalId) {
+      const dua = state.dailyAmal.find(a => String(a.Amal_ID) === String(amalId));
+      if (!dua) return;
+      state.editingDuaAmalId = String(amalId);
+
+      document.getElementById('duaCategoriesModalSubtitle').textContent = `"${dua.Title}" — যে যে ক্যাটাগরিতে রাখতে চান টিক দিন:`;
+
+      const checkedCatIds = new Set(getMatchingCategoryIdsForDua(dua));
+      const sortedCats = [...state.categories].sort((a, b) => Number(a.Sort_Order || 0) - Number(b.Sort_Order || 0));
+      const listEl = document.getElementById('duaCategoriesChecklist');
+
+      if (!sortedCats.length) {
+        listEl.innerHTML = `<div class="state-box">কোনো ক্যাটাগরি পাওয়া যায়নি।</div>`;
+      } else {
+        listEl.innerHTML = sortedCats.map(cat => {
+          const cid = String(cat.Category_ID).trim();
+          const isChecked = checkedCatIds.has(cid);
+          const isCurrent = cid === String(state.selectedCategoryId).trim();
+          const duaCount = getCategoryAmals(cid).length;
+          return `
+            <label class="cat-check-item ${isChecked ? 'checked' : ''}" data-cat-id="${escapeHtml(cid)}">
+              <input type="checkbox" value="${escapeHtml(cid)}" ${isChecked ? 'checked' : ''}
+                     onchange="this.closest('.cat-check-item').classList.toggle('checked', this.checked)" />
+              <div class="cat-check-info">
+                <span class="cat-check-name">${escapeHtml(cat.Category_Name)} ${isCurrent ? '<span style="font-size:0.74rem; color:var(--primary);">(বর্তমান)</span>' : ''}</span>
+                <span class="cat-check-meta">ID: ${escapeHtml(cid)} • মোট দোয়া: ${toBnNum(duaCount)}টি</span>
+              </div>
+            </label>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('duaCategoriesModal').classList.remove('hidden');
+    }
+
+    function closeDuaCategoriesModal() {
+      state.editingDuaAmalId = null;
+      document.getElementById('duaCategoriesModal').classList.add('hidden');
+    }
+
+    async function submitDuaCategories() {
+      const dua = state.dailyAmal.find(a => String(a.Amal_ID) === String(state.editingDuaAmalId));
+      if (!dua) return closeDuaCategoriesModal();
+
+      const checkedInputs = Array.from(document.querySelectorAll('#duaCategoriesChecklist input[type="checkbox"]:checked'));
+      const targetCategoryIds = checkedInputs.map(el => String(el.value).trim()).filter(Boolean);
+      const beforeCatIds = getMatchingCategoryIdsForDua(dua);
+
+      const addedCatIds = targetCategoryIds.filter(id => !beforeCatIds.includes(id));
+      const removedCatIds = beforeCatIds.filter(id => !targetCategoryIds.includes(id));
+
+      if (!addedCatIds.length && !removedCatIds.length) {
+        closeDuaCategoriesModal();
+        showToast('কোনো পরিবর্তন করা হয়নি');
+        return;
+      }
+
+      if (targetCategoryIds.length === 0) {
+        if (!confirm(`সব ক্যাটাগরি থেকে টিক তুলে নিলে "${dua.Title}" আমলটি মুছে যাবে। আপনি কি নিশ্চিত?`)) {
+          return;
+        }
+      }
+
+      const btn = document.getElementById('saveDuaCatsBtn');
+      btn.disabled = true;
+      btn.textContent = 'সেভ হচ্ছে...';
+
+      try {
+        const res = await postToGAS({
+          action: 'syncDuaCategories',
+          sourceAmal: dua,
+          targetCategoryIds: targetCategoryIds
+        });
+
+        if (res.status === 'success' && Array.isArray(res.dailyAmal)) {
+          state.dailyAmal = res.dailyAmal.sort((a, b) => Number(a.Sort_Order || 0) - Number(b.Sort_Order || 0));
+          removedCatIds.forEach(cid => {
+            Object.keys(state.todayProgress).forEach(k => {
+              if (k.startsWith(cid + '__')) {
+                const aid = k.split('__')[1];
+                const stillExists = state.dailyAmal.some(item => String(item.Amal_ID) === aid && splitCategoryIds(item.Category_ID).includes(cid));
+                if (!stillExists) delete state.todayProgress[k];
+              }
+            });
+          });
+          saveLocalCache();
+          saveLocalProgress();
+          renderCategories();
+          renderCategoryDetail();
+          closeDuaCategoriesModal();
+          showToast(`ক্যাটাগরি আপডেট হয়েছে (মোট ${toBnNum(targetCategoryIds.length)}টি ক্যাটাগরিতে)`);
+        } else if (res.message && String(res.message).includes('Unknown POST action')) {
+          let addedCount = 0;
+          for (const cid of addedCatIds) {
+            const addRes = await postToGAS({
+              action: 'addDua',
+              categoryId: cid,
+              title: dua.Title,
+              targetCount: Math.max(1, Number(dua.Target_Count || 1)),
+              arabicText: dua.Arabic_Text || '',
+              pronunciationBn: dua.Pronunciation_BN || '',
+              meaningBn: dua.Meaning_BN || ''
+            });
+            if (addRes.status === 'success' && addRes.amal) {
+              state.dailyAmal.push(addRes.amal);
+              addedCount++;
+            }
+          }
+          saveLocalCache();
+          renderCategories();
+          renderCategoryDetail();
+          closeDuaCategoriesModal();
+
+          if (removedCatIds.length > 0) {
+            showToast(`${toBnNum(addedCount)}টিতে যুক্ত হয়েছে। বাদ দেওয়ার জন্য Code.gs আপডেট ও রি-ডিপ্লয় করুন`);
+          } else {
+            showToast(`${toBnNum(addedCount)}টি নতুন ক্যাটাগরিতে যুক্ত হয়েছে`);
+          }
+        } else {
+          showToast(res.message || 'ক্যাটাগরি আপডেট করা যায়নি');
+        }
+      } catch (e) {
+        console.error(e);
+        showToast('নেটওয়ার্ক ত্রুটি, আবার চেষ্টা করুন');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'সেভ করুন';
+      }
+    }
+
+    /* === আমল ডিলিট (🗑) === */
+
+    async function deleteDuaFromCurrentCategory(amalId) {
+      const dua = state.dailyAmal.find(a => String(a.Amal_ID) === String(amalId));
+      if (!dua) return;
+
+      const currentCatId = String(state.selectedCategoryId || '').trim();
+      const currentCat = state.categories.find(c => String(c.Category_ID) === currentCatId);
+      const allCatIds = getMatchingCategoryIdsForDua(dua);
+      const isShared = allCatIds.length > 1;
+
+      const confirmMsg = isShared
+        ? `আপনি কি "${dua.Title}" আমলটি শুধুমাত্র "${currentCat ? currentCat.Category_Name : 'এই'}" বিভাগ থেকে ডিলিট করতে চান? (অন্য ক্যাটাগরিতে এটি থেকে যাবে)`
+        : `আপনি কি নিশ্চিতভাবে "${dua.Title}" আমলটি ডিলিট করতে চান?`;
+
+      if (!confirm(confirmMsg)) return;
+
+      const prevAmals = JSON.parse(JSON.stringify(state.dailyAmal));
+      const prevProgress = { ...state.todayProgress };
+
+      state.dailyAmal = state.dailyAmal.reduce((acc, item) => {
+        if (String(item.Amal_ID) !== String(amalId)) {
+          acc.push(item);
+        } else {
+          const ids = splitCategoryIds(item.Category_ID);
+          if (ids.length > 1 && ids.includes(currentCatId)) {
+            acc.push({ ...item, Category_ID: ids.filter(id => id !== currentCatId).join(',') });
+          }
+        }
+        return acc;
+      }, []);
+      delete state.todayProgress[`${currentCatId}__${amalId}`];
+      saveLocalCache();
+      saveLocalProgress();
+      renderCategoryDetail();
+      renderCategories();
+      showToast('আমল ডিলিট হচ্ছে...');
+
+      try {
+        const res = await postToGAS({
+          action: 'deleteDua',
+          amalId: amalId,
+          categoryId: currentCatId
+        });
+
+        if (res.status === 'success') {
+          showToast('আমল ডিলিট সম্পন্ন');
+        } else if (res.message && String(res.message).includes('Unknown POST action')) {
+          state.dailyAmal = prevAmals;
+          state.todayProgress = prevProgress;
+          saveLocalCache();
+          saveLocalProgress();
+          renderCategoryDetail();
+          renderCategories();
+          showToast('গুগল শিট থেকে ডিলিট করতে নতুন Code.gs আপডেট ও রি-ডিপ্লয় করুন');
+        } else {
+          state.dailyAmal = prevAmals;
+          state.todayProgress = prevProgress;
+          saveLocalCache();
+          saveLocalProgress();
+          renderCategoryDetail();
+          renderCategories();
+          showToast(res.message || 'ডিলিট করা যায়নি');
+        }
+      } catch (e) {
+        state.dailyAmal = prevAmals;
+        state.todayProgress = prevProgress;
+        saveLocalCache();
+        saveLocalProgress();
+        renderCategoryDetail();
+        renderCategories();
+        showToast('নেটওয়ার্ক ত্রুটি, আবার চেষ্টা করুন');
+      }
+    }
+
     function openCategoryDetail(catId) {
       state.selectedCategoryId = catId;
       state.amalReorderMode = false;
@@ -1702,6 +2949,20 @@
         const done = Math.min(target, Number(state.todayProgress[`${cat.Category_ID}__${a.Amal_ID}`] || 0));
         const isDone = done >= target;
 
+        const otherCatIds = getMatchingCategoryIdsForDua(a).filter(cid => cid !== String(cat.Category_ID).trim());
+        const otherCatNames = otherCatIds
+          .map(cid => {
+            const cObj = state.categories.find(c => String(c.Category_ID).trim() === cid);
+            return cObj ? cObj.Category_Name : cid;
+          });
+        let sharedTagHtml = '';
+        if (otherCatNames.length > 0) {
+          const preview = otherCatNames.length <= 2
+            ? otherCatNames.join(', ')
+            : `${otherCatNames.slice(0, 2).join(', ')} + আরও ${toBnNum(otherCatNames.length - 2)}টি`;
+          sharedTagHtml = `<span class="shared-cats-pill" title="${escapeHtml(otherCatNames.join(', '))}">🔗 ${escapeHtml(preview)}</span>`;
+        }
+
         return `
           <div class="item-card ${isDone ? 'completed-card' : ''}"
                draggable="${state.amalReorderMode}"
@@ -1711,11 +2972,24 @@
             <div class="item-header">
               <div class="item-title-wrap">
                 <span class="order-num">${toBnNum(idx + 1)}</span>
-                <h4 class="item-title">${escapeHtml(a.Title)}</h4>
+                <div class="item-title-col">
+                  <h4 class="item-title">${escapeHtml(a.Title)}</h4>
+                  ${sharedTagHtml}
+                </div>
               </div>
-              <span class="count-badge ${isDone ? 'done' : ''}">
-                ${isDone ? '✓ ' : ''}${toBnNum(done)} / ${toBnNum(target)} বার
-              </span>
+              <div class="item-actions-right">
+                <span class="count-badge ${isDone ? 'done' : ''}">
+                  ${isDone ? '✓ ' : ''}${toBnNum(done)} / ${toBnNum(target)} বার
+                </span>
+                <button class="icon-action-btn add-cat-icon"
+                        onclick="openDuaCategoriesModal('${escapeHtml(a.Amal_ID)}')"
+                        title="অন্য ক্যাটাগরিতেও যুক্ত করুন"
+                        aria-label="অন্য ক্যাটাগরিতে যুক্ত করুন">＋</button>
+                <button class="icon-action-btn del-icon"
+                        onclick="deleteDuaFromCurrentCategory('${escapeHtml(a.Amal_ID)}')"
+                        title="এই আমলটি ডিলিট করুন"
+                        aria-label="আমল ডিলিট করুন">🗑</button>
+              </div>
             </div>
 
             ${a.Arabic_Text ? `<div class="arabic-text">${escapeHtml(a.Arabic_Text)}</div>` : ''}
@@ -1812,6 +3086,1035 @@
       }
     }
 
+    /* ==================== রিয়েলিস্টিক ৯৯-দানা অর্গানিক কাঠের তসবিহ ইঞ্জিন ==================== */
+
+    function catmullRomPt(p0, p1, p2, p3, t) {
+      const t2 = t * t;
+      const t3 = t2 * t;
+      return [
+        0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+        0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
+      ];
+    }
+
+    /**
+     * অর্গানিক ঢেউখেলানো ৯৯ দানার তসবিহর পথ তৈরি (রেফারেন্স ইমেজের মতো)
+     * s=0 -> গ্যাপের উপরের মাথা (gapTopY), উপরে গিয়ে শীর্ষ -> ঢেউখেলানো বিপরীত পাশ -> তলদেশ -> গ্যাপের নিচের মাথা (gapBotY)
+     */
+    function buildOrganicCord(stageW, stageH, isLeft) {
+      const frameW = Math.min(stageW, 500);
+      const ox = (stageW - frameW) / 2;
+
+      // ফেসবুক স্ক্রল লেন: ডান বা বাম কিনারা থেকে ~১৪.৫% ভিতরে (স্বাভাবিক বুড়ো আঙুল বরাবর)
+      const activeInset = Math.max(46, Math.min(64, frameW * 0.145));
+      const axLocal = frameW - activeInset;
+
+      const yTop = 18;
+      const yBot = stageH - 24;
+      const spanY = Math.max(220, yBot - yTop);
+
+      const railTop = yTop + Math.min(54, spanY * 0.10);
+      const railBot = yBot - Math.min(60, spanY * 0.11);
+      const sh = Math.max(120, railBot - railTop);
+
+      // সক্রিয় স্ক্রল লেনের ফাঁকা গ্যাপ (স্বাভাবিক বুড়ো আঙুলের উচ্চতায়)
+      const gapLen = Math.min(sh * 0.26, Math.max(88, 102));
+      const gapCenterY = railTop + sh * 0.39;
+      const gapTopY = gapCenterY - gapLen / 2;
+      const gapBotY = gapCenterY + gapLen / 2;
+
+      // রেফারেন্স ইমেজের মতো অর্গানিক ঢেউখেলানো কন্ট্রোল পয়েন্ট
+      const pts = [
+        [axLocal, railTop + 40],
+        [axLocal, railTop],
+        [frameW * 0.78, yTop + 1],
+        [frameW * 0.62, yTop + 20],
+        [frameW * 0.44, yTop + 1],
+        [frameW * 0.25, yTop + 18],
+        [frameW * 0.082, yTop + spanY * 0.085],
+        [frameW * 0.048, yTop + spanY * 0.20],
+        [frameW * 0.098, yTop + spanY * 0.32],
+        [frameW * 0.042, yTop + spanY * 0.45],
+        [frameW * 0.095, yTop + spanY * 0.58],
+        [frameW * 0.042, yTop + spanY * 0.72],
+        [frameW * 0.092, yTop + spanY * 0.87],
+        [frameW * 0.26, yBot + 1],
+        [frameW * 0.49, yBot - 12],
+        [frameW * 0.71, yBot + 2],
+        [axLocal, railBot],
+        [axLocal, railBot - 40]
+      ];
+
+      const mapX = (x) => isLeft ? (ox + (frameW - x)) : (ox + x);
+
+      const poly = [];
+      // Seg A: gapTop থেকে railTop পর্যন্ত সোজা খাড়া
+      for (let i = 0; i < 18; i++) {
+        const t = i / 18;
+        poly.push([mapX(axLocal), gapTopY + (railTop - gapTopY) * t]);
+      }
+      // Seg B: অর্গানিক Catmull-Rom কার্ভ
+      for (let i = 1; i < pts.length - 2; i++) {
+        const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2];
+        const steps = 26;
+        for (let k = 0; k < steps; k++) {
+          const pt = catmullRomPt(p0, p1, p2, p3, k / steps);
+          poly.push([mapX(pt[0]), pt[1]]);
+        }
+      }
+      // Seg C: railBot থেকে gapBot পর্যন্ত সোজা খাড়া
+      for (let i = 0; i <= 24; i++) {
+        const t = i / 24;
+        poly.push([mapX(axLocal), railBot + (gapBotY - railBot) * t]);
+      }
+
+      const cum = [0];
+      for (let i = 1; i < poly.length; i++) {
+        cum.push(cum[i - 1] + Math.hypot(poly[i][0] - poly[i - 1][0], poly[i][1] - poly[i - 1][1]));
+      }
+
+      const activeX = mapX(axLocal);
+
+      // ঢেউয়ের ভেতরের নিরাপদ রিডিং জোন (যেকোনো স্ক্রিনে দোয়া লেখা যেন দানার উপর না ওঠে)
+      const midTop = railTop + 14;
+      const midBot = railBot - 14;
+      let innerLeft = ox + frameW * 0.10 + 14;
+      let innerRight = ox + frameW * 0.90 - 14;
+      if (isLeft) {
+        innerLeft = activeX + 20;
+        let oppMinX = Infinity;
+        for (const p of poly) {
+          if (p[1] >= midTop && p[1] <= midBot && p[0] > stageW / 2) {
+            if (p[0] < oppMinX) oppMinX = p[0];
+          }
+        }
+        innerRight = (isFinite(oppMinX) ? oppMinX : (ox + frameW - 22)) - 14;
+      } else {
+        innerRight = activeX - 20;
+        let oppMaxX = -Infinity;
+        for (const p of poly) {
+          if (p[1] >= midTop && p[1] <= midBot && p[0] < stageW / 2) {
+            if (p[0] > oppMaxX) oppMaxX = p[0];
+          }
+        }
+        innerLeft = (isFinite(oppMaxX) ? oppMaxX : (ox + 22)) + 14;
+      }
+
+      let topMaxY = yTop + 26;
+      let botMinY = yBot - 20;
+      const checkL = innerLeft + 8;
+      const checkR = innerRight - 8;
+      for (const p of poly) {
+        if (p[0] >= checkL && p[0] <= checkR) {
+          if (p[1] < stageH * 0.35 && p[1] > topMaxY) topMaxY = p[1];
+          if (p[1] > stageH * 0.65 && p[1] < botMinY) botMinY = p[1];
+        }
+      }
+
+      return {
+        poly,
+        cum,
+        totalLen: cum[cum.length - 1],
+        activeX,
+        frameW,
+        ox,
+        yTop,
+        yBot,
+        railTop,
+        railBot,
+        gapTopY,
+        gapBotY,
+        gapLen,
+        centerX: (innerLeft + innerRight) / 2,
+        centerY: (topMaxY + botMinY) / 2,
+        cardBounds: {
+          left: Math.max(12, innerLeft),
+          right: Math.min(stageW - 12, innerRight),
+          top: Math.max(30, topMaxY + 13),
+          bottom: Math.min(stageH - 28, botMinY - 12)
+        }
+      };
+    }
+
+    function sampleCordAtS(s) {
+      const { poly, cum, totalLen } = malaGeom;
+      if (!poly || !poly.length) return [0, 0, 0, -1];
+      const d = Math.max(0, Math.min(totalLen, s));
+      let lo = 0;
+      let hi = cum.length - 1;
+      while (lo < hi - 1) {
+        const mid = (lo + hi) >> 1;
+        if (cum[mid] <= d) lo = mid;
+        else hi = mid;
+      }
+      const ds = cum[hi] - cum[lo];
+      const t = ds <= 1e-6 ? 0 : (d - cum[lo]) / ds;
+      const x = poly[lo][0] + (poly[hi][0] - poly[lo][0]) * t;
+      const y = poly[lo][1] + (poly[hi][1] - poly[lo][1]) * t;
+      const dx = poly[hi][0] - poly[lo][0];
+      const dy = poly[hi][1] - poly[lo][1];
+      const ln = Math.hypot(dx, dy) || 1;
+      return [x, y, dx / ln, dy / ln];
+    }
+
+    /**
+     * তসবিহর ৯৯টি দানা (অথবা target > 99 হলে target / সর্বোচ্চ 220টি দানা),
+     * ৩৩ দানা পরপর ছোট খুঁটি (divider) এবং ১নং দানার সামনে ইমাম দানা ও ঝুঁটি তৈরি
+     */
+    function buildTasbihItems(done, target) {
+      const safeTarget = Math.max(1, target);
+      const safeDone = Math.max(0, Math.min(done, safeTarget));
+      const N = safeTarget <= 99 ? 99 : Math.min(safeTarget, 220);
+
+      let activeTotal, doneVis;
+      if (safeTarget <= 99) {
+        activeTotal = safeTarget;
+        doneVis = safeDone;
+      } else {
+        activeTotal = N;
+        const rem = safeTarget - safeDone;
+        const half = Math.floor(N / 2);
+        if (rem <= half) {
+          doneVis = N - rem;
+        } else if (safeDone <= half) {
+          doneVis = safeDone;
+        } else {
+          doneVis = Math.max(1, Math.min(N - 1, Math.round((N * safeDone) / safeTarget)));
+        }
+      }
+
+      const items = [];
+      const pushSeq = (startK, endK) => {
+        for (let k = startK; k >= endK; k--) {
+          if (k < 1 || k > N) continue;
+          const isDone = k <= doneVis;
+          const isRem = k > doneVis && k <= activeTotal;
+          const isActive = isDone || isRem;
+          const idealR = isActive ? 10.6 : 7.6; // অ্যাক্টিভ লাল/সবুজ দানা একটু বড়, খয়েরি দানা একটু ছোট
+          items.push({
+            id: `b_${k}`,
+            kind: 'bead',
+            k: k,
+            isActive: isActive,
+            role: isDone ? 'green' : (isRem ? 'red' : 'brown'),
+            idealR: idealR
+          });
+          // প্রতি ৩৩ দানা পর পর একটি ছোট খুঁটি (যেমন ৩৩|৩৪ ও ৬৬|৬৭)
+          const nxt = k - 1;
+          if (nxt >= endK && nxt >= 1 && nxt % 33 === 0) {
+            items.push({
+              id: `k_${nxt}`,
+              kind: 'khuti',
+              k: nxt,
+              isActive: false,
+              role: 'khuti',
+              idealR: 5.4
+            });
+          }
+        }
+      };
+
+      // s=0 (gapTop) থেকে উপরের দিকে: সম্পন্ন সবুজ দানা (doneVis -> 1)
+      if (doneVis >= 1) pushSeq(doneVis, 1);
+
+      // প্রথম দানা (#1) যেদিকে ঠেলা হয় সেখানেই তসবিহ বাঁধনোর ইমাম দানা ও ঝুঁটি!
+      items.push({
+        id: 'imam_0',
+        kind: 'imam',
+        k: 0,
+        isActive: false,
+        role: 'imam',
+        idealR: 8.2
+      });
+
+      // এরপর বাকি খয়েরি ও অপেক্ষমাণ লাল দানা (N -> doneVis + 1)
+      if (N > doneVis) pushSeq(N, doneVis + 1);
+
+      return { items, N, doneVis, activeTotal };
+    }
+
+    /**
+     * অটো-ফিটিং ফিশআই সাইজিং:
+     * জায়গা পর্যাপ্ত হলে সব দানা পূর্ণ আকারে থাকবে; সংখ্যা বাড়লে (>৯৯ বা ছোট স্ক্রিনে)
+     * হাতের কাছের দানা বড় থাকবে আর দূরের দানাগুলো স্বয়ংক্রিয়ভাবে ছোট হয়ে যাবে (ওভারল্যাপ শূন্য!)
+     */
+    function solveBeadPositions(L, items) {
+      const n = items.length;
+      if (!n) return [];
+      const idealR = items.map(it => it.idealR);
+      const idealGap = items.map(it => it.kind === 'bead' ? 1.25 : 2.1);
+
+      const firstR = idealR[0];
+      const lastR = idealR[n - 1];
+      const avail = Math.max(40, L - firstR - lastR);
+
+      let sumIdeal = 0;
+      for (let i = 0; i < n - 1; i++) {
+        sumIdeal += idealR[i] + idealR[i + 1] + 0.5 * (idealGap[i] + idealGap[i + 1]);
+      }
+
+      if (sumIdeal <= avail) {
+        const adj = avail / sumIdeal;
+        const out = [];
+        let s = firstR;
+        for (let i = 0; i < n; i++) {
+          out.push({ ...items[i], s, r: idealR[i] });
+          if (i < n - 1) {
+            s += (idealR[i] + idealR[i + 1] + 0.5 * (idealGap[i] + idealGap[i + 1])) * adj;
+          }
+        }
+        return out;
+      }
+
+      // হাতের কাছের (gap এর দুই পাশের) দানাগুলো বড় রেখে দূরের দানাগুলো ধীরে ধীরে ছোট করার ওজন
+      const wNear = items.map((it, i) => {
+        const dEnd = Math.min(i, n - 1 - i);
+        let decay = 1 / (1 + Math.max(0, dEnd - 5) * 0.088);
+        if (it.kind === 'imam') decay = Math.max(decay, 0.72);
+        else if (it.kind === 'khuti') decay = Math.max(decay, 0.56);
+        else if (it.isActive) decay = Math.max(decay, 0.36);
+        return decay;
+      });
+
+      const evalAlpha = (alpha) => {
+        const rs = new Array(n);
+        const gs = new Array(n);
+        for (let i = 0; i < n; i++) {
+          const f = Math.pow(wNear[i], alpha);
+          rs[i] = idealR[i] * f;
+          gs[i] = idealGap[i] * Math.max(0.35, f);
+        }
+        let tot = 0;
+        for (let i = 0; i < n - 1; i++) {
+          tot += rs[i] + rs[i + 1] + 0.5 * (gs[i] + gs[i + 1]);
+        }
+        return { tot, rs, gs };
+      };
+
+      let lo = 0;
+      let hi = 2.4;
+      for (let iter = 0; iter < 22; iter++) {
+        const mid = 0.5 * (lo + hi);
+        if (evalAlpha(mid).tot > avail) lo = mid;
+        else hi = mid;
+      }
+
+      const fitted = evalAlpha(hi);
+      const u = Math.min(1, avail / Math.max(1, fitted.tot));
+      const out = [];
+      let s = fitted.rs[0] * u;
+      for (let i = 0; i < n; i++) {
+        const r = fitted.rs[i] * u;
+        out.push({ ...items[i], s, r });
+        if (i < n - 1) {
+          s += (fitted.rs[i] + fitted.rs[i + 1] + 0.5 * (fitted.gs[i] + fitted.gs[i + 1])) * u;
+        }
+      }
+      return out;
+    }
+
+    function computeSnap(done, target) {
+      const built = buildTasbihItems(done, target);
+      const placed = solveBeadPositions(malaGeom.totalLen, built.items);
+      const map = new Map();
+      placed.forEach(p => map.set(p.id, p));
+      return { placed, map, N: built.N, doneVis: built.doneVis, activeTotal: built.activeTotal };
+    }
+
+    function ensureSvgPool(groupEl, poolArr, tagName, needed, initFn) {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      while (poolArr.length < needed) {
+        const el = document.createElementNS(SVG_NS, tagName);
+        if (initFn) initFn(el);
+        groupEl.appendChild(el);
+        poolArr.push(el);
+      }
+      for (let i = 0; i < poolArr.length; i++) {
+        poolArr[i].style.display = i < needed ? '' : 'none';
+      }
+    }
+
+    function layoutMala() {
+      const stage = document.getElementById('tasbihModeStage');
+      if (!stage || stage.classList.contains('hidden')) return;
+
+      const rect = stage.getBoundingClientRect();
+      if (rect.width < 100 || rect.height < 160) return;
+
+      const isLeft = state.prefs.handMode === 'left';
+      const built = buildOrganicCord(rect.width, rect.height, isLeft);
+      malaGeom = {
+        stageW: rect.width,
+        stageH: rect.height,
+        isLeft,
+        ...built
+      };
+
+      const svg = document.getElementById('malaSvg');
+      svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
+
+      // সুতার সম্পূর্ণ পথ (ফাঁকা গ্যাপেও টানটান সুতা দৃশ্যমান)
+      const polyPts = built.poly;
+      let pathD = `M ${polyPts[0][0].toFixed(1)} ${polyPts[0][1].toFixed(1)}`;
+      for (let i = 1; i < polyPts.length; i++) {
+        pathD += ` L ${polyPts[i][0].toFixed(1)} ${polyPts[i][1].toFixed(1)}`;
+      }
+      pathD += ' Z';
+
+      document.getElementById('malaCordPath').setAttribute('d', pathD);
+      document.getElementById('malaCordTwist').setAttribute('d', pathD);
+      document.getElementById('malaCordShadow').setAttribute('d', pathD);
+
+      // ফাঁকা গ্যাপে হালকা উষ্ণ আভা
+      const gapBg = document.getElementById('gapPassageBg');
+      gapBg.setAttribute('x', String(built.activeX - 16));
+      gapBg.setAttribute('y', String(built.gapTopY - 2));
+      gapBg.setAttribute('width', '32');
+      gapBg.setAttribute('height', String(built.gapLen + 4));
+
+      // গ্যাপের উপরের দিকে গোল ড্যাশড গেট রিং (দানা এই রিং পার হলেই সবুজ হয়)
+      const gateG = document.getElementById('countingGate');
+      gateG.innerHTML = `
+        <circle id="gateRingCircle" cx="${built.activeX}" cy="${built.gapTopY + 20}" r="16"
+                fill="rgba(255,255,255,0.18)" stroke="#6ba58c" stroke-width="1.9" stroke-dasharray="4.5 3" opacity="0.94" />
+      `;
+
+      // গ্যাপের ভেতরে উপরের দিকের ৩টি পালসিং তীরচিহ্ন (গেট রিংয়ের নিচে পরিষ্কারভাবে)
+      const arrowsG = document.getElementById('activeRailArrows');
+      const arrowTopLim = built.gapTopY + 42;
+      const arrowBotLim = built.gapBotY - 16;
+      const arrowSpan = Math.max(20, arrowBotLim - arrowTopLim);
+      const arrowYs = [
+        arrowBotLim,
+        arrowBotLim - arrowSpan * 0.5,
+        arrowTopLim
+      ];
+      arrowsG.innerHTML = arrowYs.map((ay, idx) => `
+        <path class="rail-arrow rail-arrow-${idx + 1}"
+              d="M ${built.activeX - 6.5} ${ay + 4.5} L ${built.activeX} ${ay - 4.5} L ${built.activeX + 6.5} ${ay + 4.5}"
+              fill="none" stroke="#165a44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      `).join('');
+
+      // নিচের কোণে বাঁকানো টেক্সট লেবেল ("ট্যাপ বা স্ক্রল" / "১ স্ক্রল = ১ দানা")
+      const cornerPath = document.getElementById('cornerLabelPath');
+      const cornerY = built.yBot + 10;
+      if (isLeft) {
+        const x1 = Math.max(8, built.activeX - 50);
+        const x2 = Math.min(rect.width - 10, built.activeX + 26);
+        const cx = x1 + (x2 - x1) * 0.35;
+        cornerPath.setAttribute('d', `M ${x1.toFixed(1)} ${(cornerY - 38).toFixed(1)} Q ${cx.toFixed(1)} ${(cornerY + 12).toFixed(1)} ${x2.toFixed(1)} ${(cornerY + 4).toFixed(1)}`);
+      } else {
+        const x1 = Math.max(8, built.activeX - 28);
+        const x2 = Math.min(rect.width - 8, built.activeX + 46);
+        const cx = x2 - (x2 - x1) * 0.25;
+        cornerPath.setAttribute('d', `M ${x1.toFixed(1)} ${(cornerY + 4).toFixed(1)} Q ${cx.toFixed(1)} ${(cornerY + 12).toFixed(1)} ${x2.toFixed(1)} ${(cornerY - 38).toFixed(1)}`);
+      }
+      const cornerLbl = document.getElementById('cornerLabelTextPath');
+      if (cornerLbl) {
+        cornerLbl.textContent = state.prefs.anyTouch ? 'ট্যাপ বা স্ক্রল' : '১ স্ক্রল = ১ দানা';
+      }
+
+      // ভেতরের স্ক্রলযোগ্য দোয়া কার্ড (সম্পূর্ণভাবে ঢেউয়ের ভেতর নিরাপদ স্থানে)
+      const cb = built.cardBounds;
+      const innerCard = document.getElementById('malaInnerCard');
+      innerCard.style.left = `${cb.left}px`;
+      innerCard.style.right = `${rect.width - cb.right}px`;
+      innerCard.style.top = `${cb.top}px`;
+      innerCard.style.bottom = `${rect.height - cb.bottom}px`;
+
+      // স্ক্রল করার হিট রেল (সক্রিয় লেন ও বাইরের থাম্ব মার্জিন জুড়ে, দোয়া লেখার সাথে ওভারল্যাপ ছাড়া)
+      const touchRail = document.getElementById('malaTouchRail');
+      const railSpan = Math.max(58, Math.min(built.frameW * 0.20, 96));
+      if (isLeft) {
+        const rightEdge = cb.left - 2;
+        touchRail.style.left = `${Math.max(0, rightEdge - railSpan)}px`;
+        touchRail.style.width = `${Math.min(railSpan, rightEdge)}px`;
+      } else {
+        const leftEdge = cb.right + 2;
+        touchRail.style.left = `${leftEdge}px`;
+        touchRail.style.width = `${Math.min(railSpan, rect.width - leftEdge)}px`;
+      }
+
+      renderMalaBeads();
+    }
+
+    function getCurrentDuaProgress() {
+      if (!state.selectedCategoryId) return { done: 0, target: 1 };
+      const amals = getCategoryAmals(state.selectedCategoryId);
+      const dua = amals[state.activeTasbihIndex];
+      if (!dua) return { done: 0, target: 1 };
+      const target = Math.max(1, Number(dua.Target_Count || 1));
+      const done = Math.min(target, Number(state.todayProgress[`${state.selectedCategoryId}__${dua.Amal_ID}`] || 0));
+      return { done, target };
+    }
+
+    /**
+     * ইমাম দানা + সোনালি কলার + সিল্কের ঝুঁটি (তসবিহ বাঁধনোর ঝুঁটি) রেন্ডার করা
+     * সর্বদা লুপের বাইরের দিকে ঝুলিয়ে রাখা হয় যাতে দোয়ার লেখা ঢাকা না পড়ে
+     */
+    function renderTassel(x, y, r) {
+      const tasselG = document.getElementById('tasselGroup');
+      const shadowG = document.getElementById('tasselShadowGroup');
+      if (!tasselG || !shadowG) return;
+
+      const g = malaGeom;
+      let ox = x - g.centerX;
+      let oy = y - g.centerY;
+      if (Math.abs(ox) < 28) {
+        ox = g.isLeft ? -48 : 48;
+      }
+      const ol = Math.hypot(ox, oy) || 1;
+      let ux = ox / ol;
+      let uy = (oy / ol) * 0.45 + 0.55;
+      if ((g.isLeft && x <= g.activeX + 36 && ux > -0.35) || (!g.isLeft && x >= g.activeX - 36 && ux < 0.35)) {
+        ux = g.isLeft ? -0.82 : 0.82;
+        uy = 0.57;
+      }
+      const ul = Math.hypot(ux, uy) || 1;
+      ux /= ul;
+      uy /= ul;
+
+      const baseAng = Math.atan2(uy, ux);
+      const deg = (baseAng * 180) / Math.PI;
+      const imamR = Math.max(6.2, r);
+      const capLen = Math.max(7, imamR * 1.15);
+      const strandLen = Math.max(20, Math.min(34, imamR * 3.4));
+
+      const fanSpreads = [-0.26, -0.17, -0.08, 0, 0.08, 0.17, 0.26];
+      const strandColors = ['#5c280e', '#853c16', '#9a4a1c', '#6e3011', '#a85622', '#7a3714', '#52220b'];
+
+      let shHtml = `<circle cx="${(x + 2).toFixed(1)}" cy="${(y + 3).toFixed(1)}" r="${(imamR * 1.05).toFixed(1)}" fill="rgba(16,38,28,0.25)" />`;
+      let tgHtml = '';
+
+      const startX = x + ux * (imamR + capLen * 0.45);
+      const startY = y + uy * (imamR + capLen * 0.45);
+      fanSpreads.forEach((da, i) => {
+        const a = baseAng + da;
+        const lenVar = strandLen * (i === 3 ? 1.06 : (i === 0 || i === 6 ? 0.92 : 1.0));
+        const ex = Math.max(4, Math.min(g.stageW - 4, startX + Math.cos(a) * lenVar));
+        const ey = Math.max(4, Math.min(g.stageH - 4, startY + Math.sin(a) * lenVar));
+        const mx = (startX + ex) / 2 + Math.cos(a + Math.PI / 2) * (da * 4);
+        const my = (startY + ey) / 2 + Math.sin(a + Math.PI / 2) * (da * 4);
+        shHtml += `<path d="M ${(startX + 1.5).toFixed(1)} ${(startY + 2.5).toFixed(1)} Q ${(mx + 1.5).toFixed(1)} ${(my + 2.5).toFixed(1)} ${(ex + 1.5).toFixed(1)} ${(ey + 2.5).toFixed(1)}" stroke="rgba(16,38,28,0.18)" stroke-width="1.9" stroke-linecap="round" fill="none" />`;
+        tgHtml += `<path d="M ${startX.toFixed(1)} ${startY.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="${strandColors[i]}" stroke-width="1.9" stroke-linecap="round" fill="none" />`;
+      });
+
+      const capX = x + ux * (imamR * 0.95);
+      const capY = y + uy * (imamR * 0.95);
+      tgHtml += `
+        <g transform="translate(${capX.toFixed(1)}, ${capY.toFixed(1)}) rotate(${(deg - 90).toFixed(1)})">
+          <rect x="${(-imamR * 0.54).toFixed(1)}" y="0" width="${(imamR * 1.08).toFixed(1)}" height="${(capLen * 0.68).toFixed(1)}" rx="2.4" fill="url(#tasselCapGrad)" stroke="#5c3506" stroke-width="0.8" />
+          <line x1="${(-imamR * 0.56).toFixed(1)}" y1="${(capLen * 0.34).toFixed(1)}" x2="${(imamR * 0.56).toFixed(1)}" y2="${(capLen * 0.34).toFixed(1)}" stroke="#4d2608" stroke-width="0.9" />
+        </g>
+      `;
+
+      tgHtml += `
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(imamR * 1.04).toFixed(1)}" fill="url(#imamBeadGrad)" stroke="#3e1e09" stroke-width="1.05" />
+        <ellipse cx="${(x - imamR * 0.32).toFixed(1)}" cy="${(y - imamR * 0.34).toFixed(1)}" rx="${(imamR * 0.34).toFixed(1)}" ry="${(imamR * 0.22).toFixed(1)}" fill="rgba(255,244,214,0.48)" transform="rotate(-28 ${x.toFixed(1)} ${y.toFixed(1)})" />
+      `;
+
+      shadowG.innerHTML = shHtml;
+      tasselG.innerHTML = tgHtml;
+    }
+
+    function renderMalaBeads() {
+      const g = malaGeom;
+      const stage = document.getElementById('tasbihModeStage');
+      if (!g.stageW || !stage || stage.classList.contains('hidden')) return;
+
+      const { done, target } = getCurrentDuaProgress();
+      const shadowsG = document.getElementById('beadShadowsGroup');
+      const beadsG = document.getElementById('beadsGroup');
+      const grainsG = document.getElementById('beadGrainsGroup');
+      const khutiG = document.getElementById('khutiGroup');
+      const transitEl = document.getElementById('transitBeadEl');
+      const transitSh = document.getElementById('transitShadowEl');
+      const transitGr = document.getElementById('transitGrainEl');
+      const haloEl = document.getElementById('activeBeadHalo');
+
+      let drawList = [];
+      let transitData = null;
+
+      if (malaTransit.active && malaTransit.startSnap && malaTransit.endSnap) {
+        const p = Math.max(0, Math.min(1, malaTransit.p));
+        const sSnap = malaTransit.startSnap;
+        const eSnap = malaTransit.endSnap;
+        const shiftP = malaTransit.committed ? p : p * 0.42;
+
+        const movingKey = `b_${sSnap.doneVis + 1}`;
+        const sameVisualCount = sSnap.doneVis === eSnap.doneVis;
+
+        sSnap.placed.forEach(item => {
+          if (item.id === movingKey && !sameVisualCount) {
+            const ty = g.gapBotY + (g.gapTopY - g.gapBotY) * p;
+            const crossed = p >= 0.70;
+            transitData = { x: g.activeX, y: ty, r: Math.max(9.5, item.r), crossed };
+            return;
+          }
+          const targetItem = eSnap.map.get(item.id);
+          const sInterp = targetItem ? (item.s + (targetItem.s - item.s) * shiftP) : item.s;
+          const rInterp = targetItem ? (item.r + (targetItem.r - item.r) * shiftP) : item.r;
+          drawList.push({ ...item, s: sInterp, r: rInterp });
+        });
+
+        if (sameVisualCount && !transitData) {
+          const ty = g.gapBotY + (g.gapTopY - g.gapBotY) * p;
+          transitData = { x: g.activeX, y: ty, r: 10.6, crossed: p >= 0.70 };
+        }
+      } else {
+        const snap = computeSnap(done, target);
+        drawList = snap.placed;
+      }
+
+      const beadsOnly = drawList.filter(it => it.kind === 'bead');
+      const khutisOnly = drawList.filter(it => it.kind === 'khuti');
+      const imamItem = drawList.find(it => it.kind === 'imam');
+
+      // ১. ছায়া পুল
+      ensureSvgPool(shadowsG, malaBeadPools.shadows, 'circle', beadsOnly.length, el => {
+        el.setAttribute('fill', 'rgba(15, 38, 28, 0.24)');
+      });
+
+      // ২. দানা পুল ও কাঠের গ্রেইন/চকচকে হাইলাইট পুল (আলাদা লেয়ারে, z-order সর্বদা নিখুঁত)
+      ensureSvgPool(beadsG, malaBeadPools.beads, 'circle', beadsOnly.length);
+      ensureSvgPool(grainsG, malaBeadPools.grains, 'path', beadsOnly.length, el => {
+        el.setAttribute('fill', 'none');
+        el.setAttribute('stroke-linecap', 'round');
+      });
+
+      let firstRedCoord = null;
+      let firstRedR = 10.6;
+
+      for (let i = 0; i < beadsOnly.length; i++) {
+        const b = beadsOnly[i];
+        const [x, y] = sampleCordAtS(b.s);
+        const fill = b.role === 'green' ? 'url(#beadGreen)' : (b.role === 'red' ? 'url(#beadRed)' : 'url(#beadWood)');
+        const stroke = b.role === 'green' ? '#052e16' : (b.role === 'red' ? '#4a0909' : '#2d1608');
+
+        const shEl = malaBeadPools.shadows[i];
+        const off = Math.min(2.6, Math.max(0.8, b.r * 0.22));
+        shEl.setAttribute('cx', (x + off * 0.72).toFixed(1));
+        shEl.setAttribute('cy', (y + off).toFixed(1));
+        shEl.setAttribute('r', (b.r * 0.98).toFixed(1));
+
+        const bEl = malaBeadPools.beads[i];
+        bEl.setAttribute('cx', x.toFixed(1));
+        bEl.setAttribute('cy', y.toFixed(1));
+        bEl.setAttribute('r', b.r.toFixed(1));
+        bEl.setAttribute('fill', fill);
+        bEl.setAttribute('stroke', stroke);
+        bEl.setAttribute('stroke-width', b.r < 5 ? '0.45' : (b.isActive ? '0.95' : '0.68'));
+
+        const grEl = malaBeadPools.grains[i];
+        if (b.r >= 5.2) {
+          const gr = b.r;
+          const x1 = x - gr * 0.44;
+          const y1 = y - gr * 0.16;
+          const x2 = x + gr * 0.42;
+          const y2 = y + gr * 0.34;
+          const qx = x - gr * 0.08;
+          const qy = y + gr * 0.16;
+          grEl.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+          grEl.setAttribute('stroke', b.role === 'brown' ? 'rgba(58, 28, 12, 0.34)' : 'rgba(255, 255, 255, 0.24)');
+          grEl.setAttribute('stroke-width', b.r >= 8 ? '1.1' : '0.75');
+        } else {
+          grEl.setAttribute('d', '');
+        }
+
+        if (b.role === 'red') {
+          firstRedCoord = [x, y];
+          firstRedR = b.r;
+        }
+      }
+
+      // ৩. ৩৩ দানা পর পর ছোট খুঁটি (Divider posts)
+      ensureSvgPool(khutiG, malaBeadPools.khutis, 'g', khutisOnly.length);
+      for (let i = 0; i < khutisOnly.length; i++) {
+        const kh = khutisOnly[i];
+        const [x, y, tx, ty] = sampleCordAtS(kh.s);
+        const ang = (Math.atan2(ty, tx) * 180) / Math.PI;
+        const r = Math.max(3.6, kh.r);
+        const wPost = r * 1.15;
+        const hPost = r * 3.1;
+        malaBeadPools.khutis[i].innerHTML = `
+          <g transform="translate(${(x + 1.4).toFixed(1)}, ${(y + 2.2).toFixed(1)}) rotate(${ang.toFixed(1)})">
+            <rect x="${(-wPost / 2).toFixed(1)}" y="${(-hPost / 2).toFixed(1)}" width="${wPost.toFixed(1)}" height="${hPost.toFixed(1)}" rx="${(wPost * 0.42).toFixed(1)}" fill="rgba(16,38,28,0.22)" />
+          </g>
+          <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${ang.toFixed(1)})">
+            <rect x="${(-wPost / 2).toFixed(1)}" y="${(-hPost / 2).toFixed(1)}" width="${wPost.toFixed(1)}" height="${hPost.toFixed(1)}" rx="${(wPost * 0.42).toFixed(1)}" fill="url(#khutiWoodGrad)" stroke="#4c280b" stroke-width="0.75" />
+            <line x1="${(-wPost / 2).toFixed(1)}" y1="0" x2="${(wPost / 2).toFixed(1)}" y2="0" stroke="#5b320d" stroke-width="0.75" opacity="0.7" />
+          </g>
+        `;
+      }
+
+      // ৪. ইমাম দানা ও সিল্কের ঝুঁটি (১নং দানার দিকে)
+      if (imamItem) {
+        const [ix, iy] = sampleCordAtS(imamItem.s);
+        renderTassel(ix, iy, imamItem.r);
+      }
+
+      // ৫. গ্যাপ দিয়ে পার হওয়া সক্রিয় দানা
+      if (transitData) {
+        const { x, y, r, crossed } = transitData;
+        transitSh.setAttribute('cx', (x + 2).toFixed(1));
+        transitSh.setAttribute('cy', (y + 3).toFixed(1));
+        transitSh.setAttribute('r', (r * 0.98).toFixed(1));
+        transitSh.setAttribute('opacity', '1');
+
+        transitEl.setAttribute('cx', x.toFixed(1));
+        transitEl.setAttribute('cy', y.toFixed(1));
+        transitEl.setAttribute('r', (r * 1.03).toFixed(1));
+        transitEl.setAttribute('fill', crossed ? 'url(#beadGreen)' : 'url(#beadRed)');
+        transitEl.setAttribute('stroke', crossed ? '#052e16' : '#4a0909');
+        transitEl.setAttribute('opacity', '1');
+
+        transitGr.setAttribute('d', `M ${(x - r * 0.44).toFixed(1)} ${(y - r * 0.16).toFixed(1)} Q ${(x - r * 0.08).toFixed(1)} ${(y + r * 0.16).toFixed(1)} ${(x + r * 0.42).toFixed(1)} ${(y + r * 0.34).toFixed(1)}`);
+        transitGr.setAttribute('opacity', '1');
+
+        haloEl.setAttribute('cx', x.toFixed(1));
+        haloEl.setAttribute('cy', y.toFixed(1));
+        haloEl.setAttribute('r', (r + 4.5).toFixed(1));
+        haloEl.setAttribute('stroke', crossed ? '#16a34a' : '#ef4444');
+        haloEl.setAttribute('opacity', '0.52');
+        haloEl.classList.remove('active-bead-halo');
+      } else {
+        transitSh.setAttribute('opacity', '0');
+        transitEl.setAttribute('opacity', '0');
+        transitGr.setAttribute('opacity', '0');
+
+        if (firstRedCoord && target > done) {
+          haloEl.setAttribute('cx', firstRedCoord[0].toFixed(1));
+          haloEl.setAttribute('cy', firstRedCoord[1].toFixed(1));
+          haloEl.setAttribute('r', (firstRedR + 4.2).toFixed(1));
+          haloEl.setAttribute('stroke', '#ef4444');
+          haloEl.setAttribute('opacity', '0.58');
+          haloEl.classList.add('active-bead-halo');
+        } else {
+          haloEl.setAttribute('opacity', '0');
+          haloEl.classList.remove('active-bead-halo');
+        }
+      }
+    }
+
+    function scheduleMalaRender() {
+      if (malaRenderScheduled) return;
+      malaRenderScheduled = true;
+      requestAnimationFrame(() => {
+        malaRenderScheduled = false;
+        renderMalaBeads();
+      });
+    }
+
+    function flashGateRing() {
+      const ring = document.getElementById('gateRingCircle');
+      if (!ring) return;
+      ring.classList.remove('gate-flash');
+      void ring.offsetWidth;
+      ring.classList.add('gate-flash');
+      clearTimeout(gateFlashTimer);
+      gateFlashTimer = setTimeout(() => ring.classList.remove('gate-flash'), 320);
+    }
+
+    function cancelMalaAnimation() {
+      if (malaAnimFrame) {
+        cancelAnimationFrame(malaAnimFrame);
+        malaAnimFrame = null;
+      }
+    }
+
+    function animateMalaTransit(fromP, toP, duration, onComplete) {
+      cancelMalaAnimation();
+      const startTime = performance.now();
+      let flashedCross = fromP >= 0.70;
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / Math.max(1, duration));
+        const ease = 1 - Math.pow(1 - t, 3);
+        const curP = fromP + (toP - fromP) * ease;
+        malaTransit.p = curP;
+
+        if (!flashedCross && toP >= 1 && curP >= 0.70) {
+          flashedCross = true;
+          flashGateRing();
+        }
+
+        renderMalaBeads();
+
+        if (t < 1) {
+          malaAnimFrame = requestAnimationFrame(step);
+        } else {
+          malaAnimFrame = null;
+          if (onComplete) onComplete();
+        }
+      }
+
+      malaAnimFrame = requestAnimationFrame(step);
+    }
+
+    /**
+     * Any Touch ট্যাপে ১টি লাল দানা নিজে নিজেই গ্যাপ পার হয়ে সবুজ হবে
+     */
+    function triggerAutoBeadPassAndCount(source = 'anytouch') {
+      if (isAdvancingDua) return 'locked';
+
+      if (malaAnimFrame) {
+        cancelMalaAnimation();
+        malaTransit.active = false;
+        malaTransit.committed = false;
+        malaTransit.p = 0;
+        malaTransit.startSnap = null;
+        malaTransit.endSnap = null;
+        renderMalaBeads();
+      }
+
+      const { done, target } = getCurrentDuaProgress();
+      if (done >= target) {
+        showToast('এই দোয়াটি ইতিমধ্যে সম্পন্ন হয়েছে');
+        return 'already_done';
+      }
+
+      const startSnap = computeSnap(done, target);
+      const endSnap = computeSnap(Math.min(target, done + 1), target);
+
+      malaTransit = {
+        active: true,
+        p: 0,
+        baseDone: done,
+        target: target,
+        committed: true,
+        startSnap,
+        endSnap
+      };
+
+      const res = handleTasbihTap(source);
+
+      animateMalaTransit(0, 1.0, 210, () => {
+        malaTransit.active = false;
+        malaTransit.committed = false;
+        malaTransit.p = 0;
+        malaTransit.startSnap = null;
+        malaTransit.endSnap = null;
+        renderMalaBeads();
+      });
+
+      return res;
+    }
+
+    /**
+     * ফেসবুক স্ক্রল লেন (malaTouchRail): এক স্ক্রলে ঠিক ১ দানা পাস হবে!
+     */
+    function setupMalaBeadRailGestures() {
+      const rail = document.getElementById('malaTouchRail');
+      if (!rail) return;
+
+      let activePid = null;
+      let startX = 0;
+      let startY = 0;
+      let gestureCommitted = false;
+
+      rail.addEventListener('pointerdown', (e) => {
+        if (!e.isPrimary) return;
+        e.stopPropagation();
+        unlockAudioContext();
+
+        if (isAdvancingDua) return;
+
+        if (malaAnimFrame) {
+          cancelMalaAnimation();
+          if (malaTransit.committed) {
+            malaTransit.active = false;
+            malaTransit.committed = false;
+            malaTransit.p = 0;
+            malaTransit.startSnap = null;
+            malaTransit.endSnap = null;
+            renderMalaBeads();
+          }
+        }
+
+        const { done, target } = getCurrentDuaProgress();
+        if (done >= target) {
+          showToast('এই দোয়াটি ইতিমধ্যে সম্পন্ন হয়েছে');
+          return;
+        }
+
+        activePid = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        gestureCommitted = false;
+
+        malaTransit = {
+          active: true,
+          p: 0,
+          baseDone: done,
+          target: target,
+          committed: false,
+          startSnap: computeSnap(done, target),
+          endSnap: computeSnap(Math.min(target, done + 1), target)
+        };
+        try { rail.setPointerCapture(activePid); } catch (_) {}
+      });
+
+      rail.addEventListener('pointermove', (e) => {
+        if (activePid === null || e.pointerId !== activePid) return;
+        e.stopPropagation();
+
+        // এক স্ক্রলে ১ দানা পাস হয়ে গেলে আঙুল না তোলা পর্যন্ত দ্বিতীয় দানা পাস হবে না
+        if (gestureCommitted) return;
+
+        const upDist = startY - e.clientY;
+        const p = Math.max(0, Math.min(1, upDist / (malaGeom.gapLen || 92)));
+        malaTransit.p = p;
+        scheduleMalaRender();
+
+        // আঙুল টেনে গ্যাপের ওপারে (৭৬%) নিলেই দানা সবুজ হয়ে +১ কাউন্ট ও লক!
+        if (p >= 0.76) {
+          gestureCommitted = true;
+          malaTransit.committed = true;
+          flashGateRing();
+          handleTasbihTap('bead');
+          animateMalaTransit(p, 1.0, 125, () => {
+            malaTransit.active = false;
+            malaTransit.committed = false;
+            malaTransit.p = 0;
+            malaTransit.startSnap = null;
+            malaTransit.endSnap = null;
+            renderMalaBeads();
+          });
+        }
+      });
+
+      function endDrag(e) {
+        if (activePid === null || e.pointerId !== activePid) return;
+        e.stopPropagation();
+        const totalUp = startY - e.clientY;
+        const totalDx = Math.abs(e.clientX - startX);
+        const curP = malaTransit.p;
+
+        try { rail.releasePointerCapture(activePid); } catch (_) {}
+        activePid = null;
+
+        if (gestureCommitted) return;
+
+        // ছোট দ্রুত উপরের ফ্লিক/স্ক্রল (>= ২৪px) -> ঠিক ১টি দানা পাস করে সবুজ হবে
+        if (totalUp >= 24 && totalUp >= totalDx * 0.75) {
+          gestureCommitted = true;
+          malaTransit.committed = true;
+          handleTasbihTap('bead');
+          animateMalaTransit(curP, 1.0, 180, () => {
+            malaTransit.active = false;
+            malaTransit.committed = false;
+            malaTransit.p = 0;
+            malaTransit.startSnap = null;
+            malaTransit.endSnap = null;
+            renderMalaBeads();
+          });
+        } else if (state.prefs.anyTouch && Math.hypot(totalDx, totalUp) < 10) {
+          // Any Touch চালু থাকলে দানার উপর স্থির ট্যাপেও দানা একাই পাস হবে
+          gestureCommitted = true;
+          malaTransit.committed = true;
+          handleTasbihTap('anytouch');
+          animateMalaTransit(curP, 1.0, 200, () => {
+            malaTransit.active = false;
+            malaTransit.committed = false;
+            malaTransit.p = 0;
+            malaTransit.startSnap = null;
+            malaTransit.endSnap = null;
+            renderMalaBeads();
+          });
+        } else {
+          // যথেষ্ট উপরে না তুললে দানা লাল অবস্থায় নিচে ফিরে আসবে (কাউন্ট হবে না)
+          animateMalaTransit(curP, 0, 140, () => {
+            malaTransit.active = false;
+            malaTransit.p = 0;
+            malaTransit.startSnap = null;
+            malaTransit.endSnap = null;
+            renderMalaBeads();
+          });
+        }
+      }
+
+      rail.addEventListener('pointerup', endDrag);
+      rail.addEventListener('pointercancel', endDrag);
+    }
+
+    /* === ডানে-বামে সোয়াইপ (আগের/পরের আমল) ও Any Touch হ্যান্ডলার === */
+
+    function setupSwipeAndAnyTouch(el, options = {}) {
+      if (!el) return;
+      let activePid = null;
+      let startX = 0;
+      let startY = 0;
+      let startTime = 0;
+      let moved = false;
+      let cancelled = false;
+
+      el.addEventListener('pointerdown', (e) => {
+        if (!e.isPrimary) return;
+        if (e.target.closest('button, a, input, select, textarea, .no-any-touch, .mala-touch-rail')) {
+          activePid = null;
+          return;
+        }
+        activePid = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        startTime = Date.now();
+        moved = false;
+        cancelled = false;
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (activePid === null || e.pointerId !== activePid) return;
+        const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+        if (dist > 10) moved = true;
+      });
+
+      el.addEventListener('pointercancel', (e) => {
+        if (activePid === null || e.pointerId !== activePid) return;
+        cancelled = true;
+        activePid = null;
+      });
+
+      el.addEventListener('pointerup', (e) => {
+        if (activePid === null || e.pointerId !== activePid || cancelled) {
+          activePid = null;
+          return;
+        }
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const elapsed = Date.now() - startTime;
+        activePid = null;
+
+        // ১. ডানে-বামে সোয়াইপ -> আগের বা পরের আমল
+        if (options.enableSwipe && Math.abs(dx) >= 52 && Math.abs(dx) > Math.abs(dy) * 1.4 && elapsed < 750) {
+          if (dx < 0) {
+            navigateTasbihDua(1, 'left');
+          } else {
+            navigateTasbihDua(-1, 'right');
+          }
+          return;
+        }
+
+        // ২. স্থির ট্যাপ এবং Any Touch চালু থাকলে -> কাউন্ট +১ (তাসবিহ মুডে দানা একাই গ্যাপ পার হবে)
+        if (!moved && Math.hypot(dx, dy) < 10 && elapsed < 450 && state.prefs.anyTouch) {
+          if (e.target.closest('button, a, input, select, textarea, .no-any-touch, .mala-touch-rail')) return;
+          unlockAudioContext();
+          spawnTouchRipple(e.clientX, e.clientY);
+          if (state.prefs.counterMode === 'tasbih') {
+            triggerAutoBeadPassAndCount('anytouch');
+          } else {
+            suppressPressClickUntil = Date.now() + 260;
+            handleTasbihTap('anytouch');
+          }
+        }
+      });
+    }
+
+    function onPressModeButtonClick(e) {
+      if (e) e.stopPropagation();
+      if (Date.now() < suppressPressClickUntil) return;
+      handleTasbihTap('button');
+    }
+
     /* ==================== তসবি কাউন্টার ও পজ/রিজিউম সিস্টেম ==================== */
 
     function startTasbihSession() {
@@ -1824,61 +4127,169 @@
         return done < Number(a.Target_Count || 1);
       });
 
+      cancelMalaAnimation();
+      malaTransit.active = false;
+      malaTransit.committed = false;
+      malaTransit.p = 0;
+      malaTransit.startSnap = null;
+      malaTransit.endSnap = null;
       state.activeTasbihIndex = firstIncompleteIdx >= 0 ? firstIncompleteIdx : 0;
+      lastSwipeDir = null;
 
       const cat = state.categories.find(c => String(c.Category_ID) === String(state.selectedCategoryId));
       document.getElementById('tasbihCatName').textContent = cat ? cat.Category_Name : '';
       document.getElementById('tasbihOverlay').classList.remove('hidden');
 
-      renderActiveTasbihDua();
+      updatePrefsUI();
+      renderActiveTasbihDua(false);
+
+      if (state.prefs.counterMode === 'tasbih') {
+        requestAnimationFrame(() => layoutMala());
+        setTimeout(() => layoutMala(), 60);
+      }
     }
 
-    function renderActiveTasbihDua() {
+    function renderActiveTasbihDua(animateSlide = false) {
       const amals = getCategoryAmals(state.selectedCategoryId);
       const dua = amals[state.activeTasbihIndex];
       if (!dua) return;
 
-      const target = Number(dua.Target_Count || 1);
+      const target = Math.max(1, Number(dua.Target_Count || 1));
       const done = Math.min(target, Number(state.todayProgress[`${state.selectedCategoryId}__${dua.Amal_ID}`] || 0));
       const pct = Math.min(100, Math.round((done / target) * 100));
+      const isDone = done >= target;
 
       document.getElementById('tasbihStepInfo').textContent = `দোয়া ${toBnNum(state.activeTasbihIndex + 1)} / ${toBnNum(amals.length)}`;
-      document.getElementById('tasbihCounterText').textContent = `${toBnNum(done)} / ${toBnNum(target)}`;
 
+      // Press Mode UI update
+      document.getElementById('tasbihCounterText').textContent = `${toBnNum(done)} / ${toBnNum(target)}`;
       document.getElementById('prevDuaBtn').disabled = state.activeTasbihIndex === 0;
       document.getElementById('nextDuaBtn').disabled = state.activeTasbihIndex === amals.length - 1;
 
-      document.getElementById('activeDuaContainer').innerHTML = `
+      const pressCard = document.getElementById('activeDuaContainer');
+      pressCard.classList.toggle('just-completed', isDone);
+      pressCard.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <h3 style="margin:0; font-size:1.18rem; color:var(--primary-dark);">${escapeHtml(dua.Title)}</h3>
-          <span class="count-badge ${done >= target ? 'done' : ''}">${toBnNum(done)} / ${toBnNum(target)} বার</span>
+          <h3 style="margin:0; font-size:1.15rem; color:var(--primary-dark);">${escapeHtml(dua.Title)}</h3>
+          <span class="count-badge ${isDone ? 'done' : ''}">${isDone ? '✓ ' : ''}${toBnNum(done)} / ${toBnNum(target)} বার</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" style="width:${pct}%"></div>
         </div>
-        ${dua.Arabic_Text ? `<div class="arabic-text" style="font-size:1.85rem;">${escapeHtml(dua.Arabic_Text)}</div>` : ''}
-        ${dua.Pronunciation_BN ? `<div class="pronunciation-text" style="font-size:1.05rem;"><b>উচ্চারণ:</b> ${escapeHtml(dua.Pronunciation_BN)}</div>` : ''}
+        ${dua.Arabic_Text ? `<div class="arabic-text" style="font-size:1.8rem;">${escapeHtml(dua.Arabic_Text)}</div>` : ''}
+        ${dua.Pronunciation_BN ? `<div class="pronunciation-text" style="font-size:1.03rem;"><b>উচ্চারণ:</b> ${escapeHtml(dua.Pronunciation_BN)}</div>` : ''}
         ${dua.Meaning_BN ? `<div class="meaning-box"><b>অর্থ:</b> ${escapeHtml(dua.Meaning_BN)}</div>` : ''}
       `;
-    }
 
-    function navigateTasbihDua(step) {
-      const amals = getCategoryAmals(state.selectedCategoryId);
-      const nextIdx = state.activeTasbihIndex + step;
-      if (nextIdx >= 0 && nextIdx < amals.length) {
-        state.activeTasbihIndex = nextIdx;
-        renderActiveTasbihDua();
+      // Tasbih Mala Mode UI update
+      const malaCard = document.getElementById('malaInnerCard');
+      malaCard.classList.toggle('just-completed', isDone);
+      document.getElementById('malaDuaTitle').textContent = dua.Title;
+
+      const topBadge = document.getElementById('malaTopBadge');
+      topBadge.className = `mala-top-cream-badge ${isDone ? 'done' : ''}`;
+      topBadge.textContent = `${isDone ? '✓ ' : ''}${toBnNum(done)} / ${toBnNum(target)} বার`;
+
+      const scrollArea = document.getElementById('malaScrollArea');
+      scrollArea.innerHTML = `
+        ${dua.Arabic_Text ? `<div class="arabic-text">${escapeHtml(dua.Arabic_Text)}</div>` : ''}
+        ${dua.Pronunciation_BN ? `<div class="pronunciation-text"><b>উচ্চারণ:</b> ${escapeHtml(dua.Pronunciation_BN)}</div>` : ''}
+        ${dua.Meaning_BN ? `<div class="meaning-box"><b>অর্থ:</b> ${escapeHtml(dua.Meaning_BN)}</div>` : ''}
+        ${(!dua.Arabic_Text && !dua.Pronunciation_BN && !dua.Meaning_BN) ? `<div style="text-align:center; color:var(--muted); padding:24px 8px;">তসবিহ গুনতে লাল দানা নিচ থেকে উপরে স্ক্রল করুন।</div>` : ''}
+      `;
+      if (animateSlide) {
+        scrollArea.scrollTop = 0;
+      }
+
+      const counterBadge = document.getElementById('malaCounterBadge');
+      counterBadge.classList.toggle('done', isDone);
+      counterBadge.textContent = isDone
+        ? `✓ ${toBnNum(done)} / ${toBnNum(target)}`
+        : `${toBnNum(done)} / ${toBnNum(target)}`;
+
+      const redTxt = document.getElementById('malaRedCountText');
+      const greenTxt = document.getElementById('malaGreenCountText');
+      if (redTxt) redTxt.textContent = `বাকি ${toBnNum(Math.max(0, target - done))}`;
+      if (greenTxt) greenTxt.textContent = `হয়েছে ${toBnNum(done)}`;
+
+      document.getElementById('malaPrevBtn').disabled = state.activeTasbihIndex === 0;
+      document.getElementById('malaNextBtn').disabled = state.activeTasbihIndex === amals.length - 1;
+
+      const dotsEl = document.getElementById('malaDotsRow');
+      dotsEl.innerHTML = amals.map((item, idx) => {
+        const dDone = Number(state.todayProgress[`${state.selectedCategoryId}__${item.Amal_ID}`] || 0);
+        const dTarget = Math.max(1, Number(item.Target_Count || 1));
+        const cls = idx === state.activeTasbihIndex ? 'active' : (dDone >= dTarget ? 'completed' : '');
+        return `<button class="step-dot ${cls}" onclick="jumpToTasbihIndex(${idx})" aria-label="দোয়া ${idx + 1}"></button>`;
+      }).join('');
+
+      if (!malaTransit.active) {
+        renderMalaBeads();
+      }
+
+      if (animateSlide && lastSwipeDir) {
+        const cls = lastSwipeDir === 'left' ? 'slide-from-right' : 'slide-from-left';
+        [pressCard, scrollArea].forEach(el => {
+          el.classList.remove('slide-from-right', 'slide-from-left');
+          void el.offsetWidth;
+          el.classList.add(cls);
+        });
       }
     }
 
-    function handleTasbihTap() {
+    function jumpToTasbihIndex(idx) {
+      const amals = getCategoryAmals(state.selectedCategoryId);
+      if (idx < 0 || idx >= amals.length || idx === state.activeTasbihIndex) return;
+      cancelMalaAnimation();
+      malaTransit.active = false;
+      malaTransit.committed = false;
+      malaTransit.p = 0;
+      malaTransit.startSnap = null;
+      malaTransit.endSnap = null;
+      lastSwipeDir = idx > state.activeTasbihIndex ? 'left' : 'right';
+      state.activeTasbihIndex = idx;
+      renderActiveTasbihDua(true);
+    }
+
+    function navigateTasbihDua(step, dir = null) {
+      const amals = getCategoryAmals(state.selectedCategoryId);
+      const nextIdx = state.activeTasbihIndex + step;
+      if (nextIdx >= 0 && nextIdx < amals.length) {
+        cancelMalaAnimation();
+        malaTransit.active = false;
+        malaTransit.committed = false;
+        malaTransit.p = 0;
+      malaTransit.startSnap = null;
+      malaTransit.endSnap = null;
+        lastSwipeDir = dir || (step > 0 ? 'left' : 'right');
+        state.activeTasbihIndex = nextIdx;
+        renderActiveTasbihDua(true);
+        const pressZone = document.getElementById('pressSwipeZone');
+        if (pressZone) pressZone.scrollTop = 0;
+      } else {
+        showToast(step > 0 ? 'এটিই শেষ আমল' : 'এটিই প্রথম আমল');
+      }
+    }
+
+    function bumpMalaBadge() {
+      const badge = document.getElementById('malaCounterBadge');
+      if (!badge) return;
+      badge.classList.remove('bump');
+      void badge.offsetWidth;
+      badge.classList.add('bump');
+      clearTimeout(justCompletedTimer);
+      justCompletedTimer = setTimeout(() => badge.classList.remove('bump'), 140);
+    }
+
+    function handleTasbihTap(source = 'button') {
+      if (isAdvancingDua) return 'locked';
       unlockAudioContext();
       const amals = getCategoryAmals(state.selectedCategoryId);
       const dua = amals[state.activeTasbihIndex];
-      if (!dua) return;
+      if (!dua) return 'locked';
 
       const key = `${state.selectedCategoryId}__${dua.Amal_ID}`;
-      const target = Number(dua.Target_Count || 1);
+      const target = Math.max(1, Number(dua.Target_Count || 1));
       let current = Number(state.todayProgress[key] || 0);
 
       if (current < target) {
@@ -1887,41 +4298,59 @@
         saveLocalProgress();
 
         queueProgressForSync(state.selectedCategoryId, dua.Amal_ID, current, target);
-        renderActiveTasbihDua();
+        renderActiveTasbihDua(false);
+        bumpMalaBadge();
 
         if (current >= target) {
+          isAdvancingDua = true;
           const nextIncomplete = amals.findIndex((item, idx) => {
             if (idx <= state.activeTasbihIndex) return false;
             const d = Number(state.todayProgress[`${state.selectedCategoryId}__${item.Amal_ID}`] || 0);
-            return d < Number(item.Target_Count || 1);
+            return d < Math.max(1, Number(item.Target_Count || 1));
           });
 
           const anyRemaining = nextIncomplete !== -1 ? nextIncomplete : amals.findIndex(item => {
             const d = Number(state.todayProgress[`${state.selectedCategoryId}__${item.Amal_ID}`] || 0);
-            return d < Number(item.Target_Count || 1);
+            return d < Math.max(1, Number(item.Target_Count || 1));
           });
 
           if (anyRemaining !== -1) {
             playBeepSound('complete');
-            triggerVibration('complete');
+            triggerVibration('complete'); // ডাবল / লং ভাইব্রেট
 
             setTimeout(() => {
+              cancelMalaAnimation();
+              malaTransit.active = false;
+              malaTransit.committed = false;
+              malaTransit.p = 0;
+      malaTransit.startSnap = null;
+      malaTransit.endSnap = null;
+              lastSwipeDir = anyRemaining > state.activeTasbihIndex ? 'left' : 'right';
               state.activeTasbihIndex = anyRemaining;
-              renderActiveTasbihDua();
+              isAdvancingDua = false;
+              renderActiveTasbihDua(true);
               showToast(`✓ সম্পন্ন! পরবর্তী দোয়া: ${amals[anyRemaining].Title}`);
-            }, 350);
+            }, 560);
+            return 'completed';
           } else {
             playBeepSound('all_complete');
-            triggerVibration('all_complete');
+            triggerVibration('all_complete'); // দীর্ঘ ভাইব্রেট
             flushProgressSync(true);
             showToast('আলহামদুলিল্লাহ! আজকের সব আমল সম্পন্ন হয়েছে');
-            setTimeout(() => pauseAndExitTasbih(true), 950);
+            setTimeout(() => {
+              isAdvancingDua = false;
+              pauseAndExitTasbih(true);
+            }, 1100);
+            return 'all_completed';
           }
         } else {
-          triggerVibration('tap');
+          playBeepSound('tap', source); // প্রতি কাউন্টে নরম সাউন্ড (বিপ অন থাকলে)
+          triggerVibration('tap'); // প্রতি কাউন্টে হালকা ভাইব্রেট (ভাইব্রেট অন থাকলে)
+          return 'counted';
         }
       } else {
         showToast('এই দোয়াটি ইতিমধ্যে সম্পন্ন হয়েছে');
+        return 'already_done';
       }
     }
 
@@ -1935,7 +4364,8 @@
         Target_Count: targetCount
       };
 
-      document.getElementById('tasbihSyncStatus').textContent = 'সেভ হচ্ছে...';
+      const syncEl = document.getElementById('tasbihSyncStatus');
+      if (syncEl) syncEl.textContent = 'সেভ হচ্ছে...';
       clearTimeout(saveDebounceTimer);
       saveDebounceTimer = setTimeout(() => flushProgressSync(false), 1200);
     }
@@ -1956,6 +4386,14 @@
     }
 
     async function pauseAndExitTasbih(silent = false) {
+      isAdvancingDua = false;
+      if (!state.prefs.vibrate) stopVibrationNow();
+      cancelMalaAnimation();
+      malaTransit.active = false;
+      malaTransit.committed = false;
+      malaTransit.p = 0;
+      malaTransit.startSnap = null;
+      malaTransit.endSnap = null;
       await flushProgressSync(true);
       document.getElementById('tasbihOverlay').classList.add('hidden');
       renderCategoryDetail();
@@ -1987,6 +4425,13 @@
       if (document.visibilityState === 'hidden') {
         saveLocalProgress();
         flushProgressSync(true);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      const overlay = document.getElementById('tasbihOverlay');
+      if (overlay && !overlay.classList.contains('hidden') && state.prefs.counterMode === 'tasbih') {
+        layoutMala();
       }
     });
 
@@ -2210,7 +4655,6 @@
     function resolveMunajatCatId(m) {
       const raw = String(m.Category_ID || '').trim();
       if (!raw) return DEFAULT_MCAT_ID;
-      // আইডি বা নাম—যেকোনোটি মিললে ক্যাটাগরি আইডি রিটার্ন করবে
       const byId = state.munajatCategories.find(c => String(c.Category_ID).trim() === raw);
       if (byId) return String(byId.Category_ID).trim();
       const byName = state.munajatCategories.find(c => String(c.Category_Name).trim() === raw);
@@ -2240,7 +4684,6 @@
         return String(m.Source_Type).trim().toLowerCase() === state.munajatFilter.toLowerCase();
       };
 
-      // ক্যাটাগরি গ্রুপ লিস্ট তৈরি
       const groups = sortedCats.map(cat => ({
         Category_ID: String(cat.Category_ID).trim(),
         Category_Name: cat.Category_Name,
@@ -2248,7 +4691,6 @@
         items: sortedMunajats.filter(m => resolveMunajatCatId(m) === String(cat.Category_ID).trim() && matchesSource(m))
       }));
 
-      // যেসব মোনাজাতের কোনো ক্যাটাগরি সেট করা নেই সেগুলো "সাধারণ মোনাজাত" গ্রুপে থাকবে
       const uncategorizedItems = sortedMunajats.filter(m => resolveMunajatCatId(m) === DEFAULT_MCAT_ID && matchesSource(m));
       if (uncategorizedItems.length > 0 || groups.length === 0) {
         groups.push({
@@ -2259,7 +4701,6 @@
         });
       }
 
-      // সোর্স ফিল্টার চালু থাকলে যে ক্যাটাগরিতে কোনো দোয়া নেই সেটি লুকানো থাকবে
       const visibleGroups = state.munajatFilter === 'ALL'
         ? groups
         : groups.filter(g => g.items.length > 0);
@@ -2450,6 +4891,12 @@
       loadPrefs();
       loadLocalCache();
       renderAll();
+
+      // তসবিহ স্ক্রল লেন + সোয়াইপ / এনি টাচ ইভেন্ট সেটআপ
+      setupMalaBeadRailGestures();
+      setupSwipeAndAnyTouch(document.getElementById('pressModeStage'), { enableSwipe: true });
+      setupSwipeAndAnyTouch(document.getElementById('tasbihModeStage'), { enableSwipe: true });
+
       fetchAllData(false);
     });
   </script>
